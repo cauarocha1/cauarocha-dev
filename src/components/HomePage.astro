@@ -124,30 +124,26 @@ const copy = {
       metaRight: 'PÁG. 04 // FIM DO VOL. 01',
       badge: 'CANAL ABERTO • RESPOSTA RÁPIDA',
       heading: 'VAMOS CONSTRUIR ALGO SÓLIDO.',
-      desc: 'Tem um gargalo operacional para automatizar, um produto web para tirar do papel ou uma oportunidade em engenharia de software? Envie sua mensagem diretamente.',
+      desc: 'Tem um gargalo operacional para automatizar, um produto web para tirar do papel ou uma oportunidade em engenharia de software? Abra direto no Gmail ou use um dos canais abaixo.',
       github: 'GITHUB // REPOSITÓRIOS',
       linkedin: 'LINKEDIN // PERFIL PROFISSIONAL',
       resume: 'BAIXAR CURRÍCULO // PDF',
       copyBadge: '[COPIAR]',
       copiedBadge: '[COPIADO!]',
-      formMetaLeft: 'TRANSMISSÃO DE MENSAGEM',
-      formMetaRight: 'FORM. 01',
-      labelName: '01. SEU NOME *',
-      placeholderName: 'Ex: Marina Silva',
-      labelEmail: '02. SEU E-MAIL *',
-      placeholderEmail: 'voce@empresa.com',
-      labelSubject: '03. ESCOPO / ASSUNTO',
-      subjects: [
-        { value: 'AUTOMACAO', label: 'AUTOMAÇÃO & PIPELINES DE IA' },
-        { value: 'FULLSTACK', label: 'DESENVOLVIMENTO WEB FULL-STACK' },
-        { value: 'OPORTUNIDADE', label: 'OPORTUNIDADE / RECRUTAMENTO' },
-        { value: 'OUTRO', label: 'OUTRO ASSUNTO' },
+      panelMetaLeft: 'TRANSMISSÃO DIRETA // GMAIL',
+      panelMetaRight: 'CANAL 01',
+      panelTitle: 'ABRIR RASCUNHO NO GMAIL.',
+      panelDescStart: 'Clique abaixo para escrever direto no Gmail web para ',
+      panelDescEnd: ' ou escolha um assunto pronto para agilizar o contato.',
+      quickTopicsLabel: '// ASSUNTOS RÁPIDOS (ABREM NO GMAIL)',
+      quickTopics: [
+        { label: '01 // AUTOMAÇÃO & PIPELINES DE IA', subject: '[cauarocha.dev] Automação & Pipelines de IA' },
+        { label: '02 // DESENVOLVIMENTO WEB FULL-STACK', subject: '[cauarocha.dev] Desenvolvimento Web Full-Stack' },
+        { label: '03 // OPORTUNIDADE / RECRUTAMENTO', subject: '[cauarocha.dev] Oportunidade / Recrutamento' },
       ],
-      labelMessage: '04. BRIEFING DA MISSÃO *',
-      placeholderMessage: 'Descreva brevemente o objetivo, prazo ou desafio técnico...',
-      submitBtn: 'DISPARAR TRANSMISSÃO →',
-      feedbackText: 'ENVIADO! // ABRINDO E-MAIL',
-      feedbackFallback: 'Abrir cliente de e-mail manualmente ↗',
+      defaultSubject: '[cauarocha.dev] Contato',
+      openGmailBtn: 'ABRIR NO GMAIL',
+      openMailAppBtn: 'APP DE E-MAIL',
       copyright: '© 2026 CAUÃ ROCHA — TODOS OS DIREITOS RESERVADOS',
       continues: 'CONTINUA...',
     },
@@ -211,13 +207,6 @@ const copy = {
         linkText: 'INICIAR PROJETO WEB ↗',
         linkHref: '#contato',
       },
-    },
-    mailtoPrefix: {
-      subjectPrefix: '[cauarocha.dev]',
-      name: 'Nome',
-      email: 'E-mail',
-      scope: 'Escopo',
-      briefing: 'Briefing',
     },
   },
   en: {
@@ -334,30 +323,26 @@ const copy = {
       metaRight: 'PG. 04 // END OF VOL. 01',
       badge: 'OPEN CHANNEL • FAST RESPONSE',
       heading: "LET'S BUILD SOMETHING SOLID.",
-      desc: 'Have an operational bottleneck to automate, a web product to ship, or a software engineering opportunity? Send your message directly.',
+      desc: 'Have an operational bottleneck to automate, a web product to ship, or a software engineering opportunity? Open Gmail directly or reach out through the channels below.',
       github: 'GITHUB // REPOSITORIES',
       linkedin: 'LINKEDIN // PROFESSIONAL PROFILE',
       resume: 'DOWNLOAD RÉSUMÉ // PDF',
       copyBadge: '[COPY]',
       copiedBadge: '[COPIED!]',
-      formMetaLeft: 'MESSAGE TRANSMISSION',
-      formMetaRight: 'FORM. 01',
-      labelName: '01. YOUR NAME *',
-      placeholderName: 'e.g. Alex Carter',
-      labelEmail: '02. YOUR EMAIL *',
-      placeholderEmail: 'you@company.com',
-      labelSubject: '03. SCOPE / SUBJECT',
-      subjects: [
-        { value: 'AUTOMATION', label: 'AUTOMATION & AI PIPELINES' },
-        { value: 'FULLSTACK', label: 'FULL-STACK WEB DEVELOPMENT' },
-        { value: 'OPPORTUNITY', label: 'OPPORTUNITY / RECRUITING' },
-        { value: 'OTHER', label: 'OTHER SUBJECT' },
+      panelMetaLeft: 'DIRECT TRANSMISSION // GMAIL',
+      panelMetaRight: 'CHANNEL 01',
+      panelTitle: 'OPEN A DRAFT IN GMAIL.',
+      panelDescStart: 'Click below to compose directly in Gmail web to ',
+      panelDescEnd: ' or pick a preset subject to jump straight in.',
+      quickTopicsLabel: '// QUICK SUBJECTS (OPEN IN GMAIL)',
+      quickTopics: [
+        { label: '01 // AUTOMATION & AI PIPELINES', subject: '[cauarocha.dev] Automation & AI Pipelines' },
+        { label: '02 // FULL-STACK WEB DEVELOPMENT', subject: '[cauarocha.dev] Full-Stack Web Development' },
+        { label: '03 // OPPORTUNITY / RECRUITING', subject: '[cauarocha.dev] Opportunity / Recruiting' },
       ],
-      labelMessage: '04. MISSION BRIEFING *',
-      placeholderMessage: 'Briefly describe the goal, timeline, or technical challenge...',
-      submitBtn: 'SEND TRANSMISSION →',
-      feedbackText: 'SENT! // OPENING EMAIL',
-      feedbackFallback: 'Open email client manually ↗',
+      defaultSubject: '[cauarocha.dev] Contact',
+      openGmailBtn: 'OPEN IN GMAIL',
+      openMailAppBtn: 'MAIL APP',
       copyright: '© 2026 CAUÃ ROCHA — ALL RIGHTS RESERVED',
       continues: 'TO BE CONTINUED...',
     },
@@ -422,13 +407,6 @@ const copy = {
         linkHref: '#contato',
       },
     },
-    mailtoPrefix: {
-      subjectPrefix: '[cauarocha.dev]',
-      name: 'Name',
-      email: 'Email',
-      scope: 'Scope',
-      briefing: 'Briefing',
-    },
   },
 };
 
@@ -437,6 +415,11 @@ const homeHref = locale === 'pt' ? '/' : '/en/';
 const resumePdfHref = locale === 'pt' ? '/resume/caua-rocha-curriculo.pdf' : '/resume/caua-rocha-resume.pdf';
 const altHref = locale === 'pt' ? '/en/' : '/';
 const altHreflang = locale === 'pt' ? 'en' : 'pt-BR';
+const contactEmail = '1caua.rocha@gmail.com';
+const buildGmailUrl = (subject: string) =>
+  `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(contactEmail)}&su=${encodeURIComponent(subject)}`;
+const defaultGmailUrl = buildGmailUrl(t.contact.defaultSubject);
+const defaultMailtoUrl = `mailto:${contactEmail}?subject=${encodeURIComponent(t.contact.defaultSubject)}`;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const ptURL = new URL('/', Astro.site);
@@ -448,7 +431,6 @@ const uiScript = {
   inkInverted: t.inkInverted,
   copyBadge: t.contact.copyBadge,
   copiedBadge: t.contact.copiedBadge,
-  mailtoPrefix: t.mailtoPrefix,
 };
 ---
 <!doctype html>
@@ -1004,7 +986,7 @@ const uiScript = {
               ZAP!!
             </div>
 
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
               <!-- Coluna Esquerda: Chamada e Canais Diretos -->
               <div class="lg:col-span-5 flex flex-col justify-between h-full">
                 <div>
@@ -1057,87 +1039,58 @@ const uiScript = {
                 </div>
               </div>
 
-              <!-- Coluna Direita: Formulário -->
-              <div class="lg:col-span-7 manga-panel p-6 sm:p-8 relative">
-                <div class="flex justify-between items-center font-mono-tech text-xs font-bold border-b-2 border-[var(--ink)] pb-2 mb-6">
-                  <span>{t.contact.formMetaLeft}</span>
-                  <span>{t.contact.formMetaRight}</span>
+              <!-- Coluna Direita: Envio Direto no Gmail -->
+              <div class="lg:col-span-7 manga-panel p-6 sm:p-8 relative flex flex-col justify-between">
+                <div>
+                  <div class="flex justify-between items-center font-mono-tech text-xs font-bold border-b-2 border-[var(--ink)] pb-2 mb-6">
+                    <span>{t.contact.panelMetaLeft}</span>
+                    <span>{t.contact.panelMetaRight}</span>
+                  </div>
+
+                  <h3 class="font-display font-black text-4xl sm:text-5xl tracking-tight mb-3">
+                    {t.contact.panelTitle}
+                  </h3>
+
+                  <p class="text-sm sm:text-base leading-relaxed mb-6">
+                    {t.contact.panelDescStart}<strong class="font-mono-tech whitespace-nowrap">{contactEmail}</strong>{t.contact.panelDescEnd}
+                  </p>
+
+                  <div class="mb-6">
+                    <div class="font-mono-tech text-xs font-bold uppercase mb-2.5">
+                      {t.contact.quickTopicsLabel}
+                    </div>
+                    <div class="space-y-2.5 font-mono-tech text-xs sm:text-sm font-bold">
+                      {t.contact.quickTopics.map((topic) => (
+                        <a
+                          href={buildGmailUrl(topic.subject)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="flex items-center justify-between gap-3 border-[2.5px] border-[var(--ink)] bg-[var(--paper)] text-[var(--ink)] px-3.5 py-2.5 hover:bg-[var(--ink)] hover:text-[var(--paper)] transition-none"
+                        >
+                          <span>{topic.label}</span>
+                          <span class="shrink-0">↗</span>
+                        </a>
+                      ))}
+                    </div>
+                  </div>
                 </div>
 
-                <form id="contact-form" class="space-y-5">
-                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                    <div>
-                      <label for="sender-name" class="block font-mono-tech text-xs font-bold uppercase mb-1.5">
-                        {t.contact.labelName}
-                      </label>
-                      <input
-                        id="sender-name"
-                        type="text"
-                        required
-                        placeholder={t.contact.placeholderName}
-                        class="w-full border-[2.5px] border-[var(--ink)] bg-[var(--paper)] text-[var(--ink)] px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:shadow-[4px_4px_0px_var(--ink)]"
-                      />
-                    </div>
-                    <div>
-                      <label for="sender-email" class="block font-mono-tech text-xs font-bold uppercase mb-1.5">
-                        {t.contact.labelEmail}
-                      </label>
-                      <input
-                        id="sender-email"
-                        type="email"
-                        required
-                        placeholder={t.contact.placeholderEmail}
-                        class="w-full border-[2.5px] border-[var(--ink)] bg-[var(--paper)] text-[var(--ink)] px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:shadow-[4px_4px_0px_var(--ink)]"
-                      />
-                    </div>
-                  </div>
-
-                  <div>
-                    <label for="sender-subject" class="block font-mono-tech text-xs font-bold uppercase mb-1.5">
-                      {t.contact.labelSubject}
-                    </label>
-                    <select
-                      id="sender-subject"
-                      class="w-full border-[2.5px] border-[var(--ink)] bg-[var(--paper)] text-[var(--ink)] px-3.5 py-2.5 text-sm font-bold uppercase font-mono-tech focus:outline-none focus:shadow-[4px_4px_0px_var(--ink)]"
-                    >
-                      {t.contact.subjects.map((opt) => (
-                        <option value={opt.value}>{opt.label}</option>
-                      ))}
-                    </select>
-                  </div>
-
-                  <div>
-                    <label for="sender-message" class="block font-mono-tech text-xs font-bold uppercase mb-1.5">
-                      {t.contact.labelMessage}
-                    </label>
-                    <textarea
-                      id="sender-message"
-                      rows="4"
-                      required
-                      placeholder={t.contact.placeholderMessage}
-                      class="w-full border-[2.5px] border-[var(--ink)] bg-[var(--paper)] text-[var(--ink)] px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:shadow-[4px_4px_0px_var(--ink)] resize-none"
-                    ></textarea>
-                  </div>
-
-                  <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
-                    <button type="submit" class="manga-btn-solid text-xl sm:text-2xl w-full sm:w-auto">
-                      {t.contact.submitBtn}
-                    </button>
-
-                    <div id="form-feedback" class="hidden flex flex-col gap-1.5">
-                      <div class="border-[3px] border-[var(--ink)] bg-[var(--ink)] text-[var(--paper)] px-4 py-2 font-display font-black text-2xl tracking-wider -rotate-2">
-                        {t.contact.feedbackText}
-                      </div>
-                      <a
-                        id="form-mailto-fallback"
-                        href="mailto:1caua.rocha@gmail.com"
-                        class="font-mono-tech text-xs font-bold underline underline-offset-4"
-                      >
-                        {t.contact.feedbackFallback}
-                      </a>
-                    </div>
-                  </div>
-                </form>
+                <div class="flex flex-wrap items-center gap-3 pt-4 border-t-[3px] border-[var(--ink)]">
+                  <a
+                    href={defaultGmailUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="manga-btn-solid text-xl sm:text-2xl w-full sm:w-auto"
+                  >
+                    {t.contact.openGmailBtn} <span>↗</span>
+                  </a>
+                  <a
+                    href={defaultMailtoUrl}
+                    class="manga-btn text-xl sm:text-2xl w-full sm:w-auto"
+                  >
+                    {t.contact.openMailAppBtn} <span>↗</span>
+                  </a>
+                </div>
               </div>
             </div>
 
@@ -1368,45 +1321,6 @@ const uiScript = {
             } else {
               fallbackCopy(emailAddress);
             }
-          });
-        }
-
-        // 5. Formulário de Contato (mailto + feedback onomatopeia + fallback clicável)
-        var contactForm = document.getElementById('contact-form');
-        var formFeedback = document.getElementById('form-feedback');
-        var mailtoFallback = document.getElementById('form-mailto-fallback');
-
-        if (contactForm && formFeedback) {
-          contactForm.addEventListener('submit', function (e) {
-            e.preventDefault();
-            var nameEl = document.getElementById('sender-name');
-            var emailEl = document.getElementById('sender-email');
-            var subjectEl = document.getElementById('sender-subject');
-            var messageEl = document.getElementById('sender-message');
-
-            var nameVal = nameEl ? nameEl.value.trim() : '';
-            var emailVal = emailEl ? emailEl.value.trim() : '';
-            var scopeLabel = subjectEl && subjectEl.options[subjectEl.selectedIndex]
-              ? subjectEl.options[subjectEl.selectedIndex].text
-              : '';
-            var msgVal = messageEl ? messageEl.value.trim() : '';
-
-            var p = uiScript.mailtoPrefix;
-            var mailSubject = p.subjectPrefix + ' ' + scopeLabel + ' — ' + nameVal;
-            var mailBody =
-              p.name + ': ' + nameVal + '\n' +
-              p.email + ': ' + emailVal + '\n' +
-              p.scope + ': ' + scopeLabel + '\n\n' +
-              p.briefing + ':\n' + msgVal;
-
-            var mailtoUrl =
-              'mailto:' + emailAddress +
-              '?subject=' + encodeURIComponent(mailSubject) +
-              '&body=' + encodeURIComponent(mailBody);
-
-            if (mailtoFallback) mailtoFallback.setAttribute('href', mailtoUrl);
-            formFeedback.classList.remove('hidden');
-            window.location.href = mailtoUrl;
           });
         }
       })();
