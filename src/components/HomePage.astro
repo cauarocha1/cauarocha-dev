@@ -1,457 +1,1409 @@
 ---
 import type { Locale } from '../lib/i18n';
-import CauaMascot from './CauaMascot.astro';
+import MangaEditorialArt from './MangaEditorialArt.astro';
 import '../styles/manga.css';
 
-interface Props { locale?: Locale }
+interface Props {
+  locale?: Locale;
+}
+
 const { locale = 'pt' } = Astro.props as Props;
-void locale;
+
+const copy = {
+  pt: {
+    title: 'CAUÃ ROCHA // Portfólio Editorial — Edição Mangá',
+    description:
+      'Portfólio de Cauã Rocha: engenharia de software, automação, pipelines ETL, agentes de IA e sistemas web em edição mangá monocromática.',
+    navAria: 'Índice de Capítulos',
+    nav: {
+      capa: '01 // CAPA',
+      projetos: '02 // PROJETOS',
+      arsenal: '03 // ARSENAL',
+      contato: '04 // CONTATO',
+    },
+    langLabel: '⇄ EN',
+    langTitle: 'Ver em inglês',
+    langAria: 'Ver esta página em inglês',
+    inkAria: 'Alternar Modo Tinta Invertida',
+    inkNormal: 'TINTA INVERTIDA',
+    inkInverted: 'MODO PAPEL',
+    hero: {
+      metaLeft: 'VOL. 01 — ENGENHARIA DE SOFTWARE & AUTOMAÇÃO',
+      metaRight: 'PÁG. 01 // CAPA',
+      kicker: 'CAPÍTULO 01 • SISTEMAS DE INFORMAÇÃO — UFLA',
+      subtitle: 'Engenheiro de Software, Automação & Sistemas Full-Stack.',
+      desc: 'Construo pipelines de dados resilientes, assistentes autônomos com IA e aplicações web de alta precisão. Arquitetura limpa, execução seca e zero ruído visual.',
+      ctaProjects: 'EXPLORAR PROJETOS',
+      ctaContact: 'INICIAR CONTATO',
+      ctaCv: 'BAIXAR CV (PDF)',
+      statusLeft: 'STATUS // OPERACIONAL',
+      statusRight: '[ONLINE]',
+      editorialArtAria: 'Ilustração editorial em alto contraste estilo mangá',
+      focusLeft: 'FOCO: BACK-END • IA • WEB',
+      focusRight: 'BR // MG',
+      directiveLabel: '// DIRETRIZ DE EXECUÇÃO',
+      directiveQuote: '“CÓDIGO SEM EXCESSOS. AUTOMAÇÃO QUE CORTA O GARGALO NA RAIZ.”',
+      cut1Label: 'TEMPO OPERACIONAL EM LOGÍSTICA & ETL',
+      cut2Label: 'ARQUITETURA WEB, APIS & AGENTES DE IA',
+      cut3Title: 'LAVRAS, MG — BRASIL',
+      cut3Sub: 'DISPONÍVEL PARA PROJETOS & POSIÇÕES',
+    },
+    projectsSection: {
+      metaLeft: 'CAPÍTULO 02 — ARQUIVO DE MISSÕES & SISTEMAS',
+      metaRight: 'PÁG. 02 // PROJETOS',
+      heading: 'PROJETOS SELECIONADOS',
+      hint: 'CLIQUE EM QUALQUER PAINEL PARA ABRIR O DOSSIÊ TÉCNICO COMPLETO, ARQUITETURA E RESULTADOS.',
+      inspect: 'INSPECIONAR DOSSIÊ ↗',
+      cards: {
+        marisa: {
+          badge: '★ DESTAQUE • QUADRO 01',
+          cat: '[IA & AUTOMAÇÃO PESSOAL]',
+          period: '2025 — 2026',
+          title: 'MARISA ASSISTANT',
+          descStart: 'Bot assistente pessoal inteligente orquestrado com ',
+          b1: 'Gemini API',
+          mid1: ', ',
+          b2: 'Supabase',
+          mid2: ', webhooks em tempo real e integração bidirecional via ',
+          b3: 'iCloud CalDAV',
+          descEnd: ' para automação de agenda acadêmica e controle financeiro.',
+        },
+        etl: {
+          cat: '[DATA ENGINEERING • QUADRO 02]',
+          impact: 'IMPACTO: -60%',
+          title: 'CONSOLIDADOR ETL',
+          descStart: 'Pipeline automatizado de extração, tratamento e consolidação de planilhas logísticas em ',
+          b1: 'Python & Pandas',
+          descEnd: ', reduzindo em 60% o tempo de processamento operacional em centro de distribuição.',
+        },
+        setas: {
+          cat: '[GAME DEV • QUADRO 03]',
+          tag: '2D PIXEL-ART',
+          title: 'A FÁBRICA DE SETAS',
+          desc: 'Jogo puzzle industrial 2D em pixel-art com mecânicas de roteamento lógico em esteiras, máquinas de estado determinísticas e estética retrô de alto contraste.',
+        },
+        rds: {
+          cat: '[AGÊNCIA & PLATAFORMA WEB • QUADRO 04]',
+          tag: 'CAUAROCHA.DEV',
+          svgCta: 'SOLUÇÕES SOB MEDIDA ↗',
+          title: 'RDS DIGITAL SOLUTIONS',
+          descStart: 'Agência e plataforma digital (',
+          b1: 'cauarocha.dev',
+          descEnd: ') focada no desenvolvimento de sistemas web sob medida, landing pages de alta conversão e engenharia orientada à performance.',
+        },
+      },
+    },
+    arsenal: {
+      metaLeft: 'CAPÍTULO 03 — EQUIPAMENTO & STACK TECNOLÓGICA',
+      metaRight: 'PÁG. 03 // ARSENAL',
+      heading: 'ARSENAL TÉCNICO',
+      badge: 'FERRAMENTAS DE PRODUÇÃO // ZERO BLOAT',
+      q1: { code: 'QUADRO A', title: 'LINGUAGENS' },
+      q2: {
+        code: 'QUADRO B',
+        title: 'FRONT-END & UI',
+        html5: 'HTML5 SEMÂNTICO',
+        foot: 'INTERFACES RESPONSIVAS & DESIGN SYSTEMS',
+      },
+      q3: {
+        code: 'QUADRO C',
+        title: 'BACK-END & DADOS',
+        foot: 'APIS, WEBHOOKS & SCRAPING RESILIENTE',
+      },
+      q4: {
+        code: 'QUADRO D',
+        title: 'INFRA & IA',
+        etl: 'AUTOMAÇÃO / ETL',
+        foot: 'AGENTES AUTÔNOMOS & WORKFLOWS',
+      },
+    },
+    contact: {
+      metaLeft: 'CAPÍTULO 04 — TRANSMISSÃO DIRETA & ENCERRAMENTO',
+      metaRight: 'PÁG. 04 // FIM DO VOL. 01',
+      badge: 'CANAL ABERTO • RESPOSTA RÁPIDA',
+      heading: 'VAMOS CONSTRUIR ALGO SÓLIDO.',
+      desc: 'Tem um gargalo operacional para automatizar, um produto web para tirar do papel ou uma oportunidade em engenharia de software? Envie sua mensagem diretamente.',
+      github: 'GITHUB // REPOSITÓRIOS',
+      linkedin: 'LINKEDIN // PERFIL PROFISSIONAL',
+      resume: 'BAIXAR CURRÍCULO // PDF',
+      copyBadge: '[COPIAR]',
+      copiedBadge: '[COPIADO!]',
+      formMetaLeft: 'TRANSMISSÃO DE MENSAGEM',
+      formMetaRight: 'FORM. 01',
+      labelName: '01. SEU NOME *',
+      placeholderName: 'Ex: Marina Silva',
+      labelEmail: '02. SEU E-MAIL *',
+      placeholderEmail: 'voce@empresa.com',
+      labelSubject: '03. ESCOPO / ASSUNTO',
+      subjects: [
+        { value: 'AUTOMACAO', label: 'AUTOMAÇÃO & PIPELINES DE IA' },
+        { value: 'FULLSTACK', label: 'DESENVOLVIMENTO WEB FULL-STACK' },
+        { value: 'OPORTUNIDADE', label: 'OPORTUNIDADE / RECRUTAMENTO' },
+        { value: 'OUTRO', label: 'OUTRO ASSUNTO' },
+      ],
+      labelMessage: '04. BRIEFING DA MISSÃO *',
+      placeholderMessage: 'Descreva brevemente o objetivo, prazo ou desafio técnico...',
+      submitBtn: 'DISPARAR TRANSMISSÃO →',
+      feedbackText: 'ENVIADO! // ABRINDO E-MAIL',
+      feedbackFallback: 'Abrir cliente de e-mail manualmente ↗',
+      copyright: '© 2026 CAUÃ ROCHA — TODOS OS DIREITOS RESERVADOS',
+      continues: 'CONTINUA...',
+    },
+    modal: {
+      defaultTag: 'DOSSIÊ TÉCNICO // QUADRO 01',
+      defaultTitle: 'TÍTULO DO PROJETO',
+      defaultSummary: 'Descrição detalhada.',
+      closeBtn: 'FECHAR [ESC] ✕',
+      archTitle: 'ARQUITETURA & FLUXO',
+      impactTitle: 'IMPACTO & MÉTRICAS',
+      stackLabel: 'STACK UTILIZADA:',
+      defaultLink: 'SOLICITAR DEMO / DETALHES ↗',
+      backBtn: 'VOLTAR À PÁGINA',
+    },
+    projectsData: {
+      marisa: {
+        tag: 'DOSSIÊ TÉCNICO // QUADRO 01 — IA & AUTOMAÇÃO',
+        title: 'MARISA ASSISTANT',
+        summary:
+          'Assistente pessoal autônomo desenvolvido para centralizar compromissos acadêmicos da graduação em Sistemas de Informação (UFLA) e lançamentos financeiros pessoais em uma interface conversacional rápida.',
+        arch: 'Orquestração em Python conectada à Gemini API para interpretação de linguagem natural, persistência estruturada no Supabase (PostgreSQL), gatilhos via webhooks e sincronização bidirecional de eventos via protocolo iCloud CalDAV.',
+        impact:
+          'Eliminação de entradas manuais repetitivas: agendamentos e registros financeiros são processados em segundos a partir de comandos curtos com validação automática de conflitos de horário.',
+        stack: ['PYTHON', 'GEMINI API', 'SUPABASE', 'POSTGRESQL', 'WEBHOOKS', 'ICLOUD CALDAV'],
+        linkText: 'SOLICITAR ARQUITETURA ↗',
+        linkHref: '#contato',
+      },
+      etl: {
+        tag: 'DOSSIÊ TÉCNICO // QUADRO 02 — DATA ENGINEERING',
+        title: 'CONSOLIDADOR ETL',
+        summary:
+          'Sistema de automação operacional projetado para eliminar gargalos manuais na consolidação de relatórios e planilhas de movimentação em centro de distribuição logístico.',
+        arch: 'Pipeline ETL construído em Python e Pandas com ingestão automatizada de múltiplas fontes heterogêneas, higienização de schema, cruzamento de regras de negócio e exportação padronizada pronta para auditoria.',
+        impact:
+          'Redução comprovada de 60% no tempo total de processamento diário da operação logística, mitigando falhas humanas de digitação e liberando a equipe para análise estratégica.',
+        stack: ['PYTHON', 'PANDAS', 'ETL PIPELINE', 'AUTOMAÇÃO', 'DATA CLEANING'],
+        linkText: 'CONVERSAR SOBRE AUTOMAÇÃO ↗',
+        linkHref: '#contato',
+      },
+      setas: {
+        tag: 'DOSSIÊ TÉCNICO // QUADRO 03 — GAME DESIGN & LÓGICA',
+        title: 'A FÁBRICA DE SETAS',
+        summary:
+          'Jogo de quebra-cabeça industrial 2D em pixel-art onde o jogador programa fluxos direcionais em grade para rotear cargas sob restrições espaciais e lógicas.',
+        arch: 'Motor baseado em grid discreto com máquinas de estado determinísticas para colisão, redirecionamento de vetores e resolução passo a passo, acompanhado de sprites pixel-art autorais.',
+        impact:
+          'Design de níveis progressivos que exercitam pensamento algorítmico (roteamento, loops e sincronização) com resposta visual imediata e estética industrial.',
+        stack: ['GAME LOGIC', 'STATE MACHINES', 'PIXEL-ART 2D', 'ALGORITMOS DE ROTA'],
+        linkText: 'VER MAIS PROJETOS ↗',
+        linkHref: '#contato',
+      },
+      rds: {
+        tag: 'DOSSIÊ TÉCNICO // QUADRO 04 — WEB & PERFORMANCE',
+        title: 'RDS DIGITAL SOLUTIONS',
+        summary:
+          'Plataforma e operação de engenharia web sob medida (cauarocha.dev) dedicada a criar ativos digitais de alta velocidade, identidade visual forte e arquitetura escalável.',
+        arch: 'Desenvolvimento orientado a componentes com TypeScript, React e Tailwind CSS, foco estrito em semântica, SEO técnico, carregamento instantâneo e design systems customizados.',
+        impact:
+          'Entrega de aplicações e landing pages enxutas com pontuação máxima de performance e experiência otimizada tanto em desktop quanto em dispositivos móveis.',
+        stack: ['TYPESCRIPT', 'REACT', 'TAILWIND CSS', 'WEB PERFORMANCE', 'UI/UX'],
+        linkText: 'INICIAR PROJETO WEB ↗',
+        linkHref: '#contato',
+      },
+    },
+    mailtoPrefix: {
+      subjectPrefix: '[cauarocha.dev]',
+      name: 'Nome',
+      email: 'E-mail',
+      scope: 'Escopo',
+      briefing: 'Briefing',
+    },
+  },
+  en: {
+    title: 'CAUÃ ROCHA // Editorial Portfolio — Manga Edition',
+    description:
+      'Portfolio of Cauã Rocha: software engineering, automation, ETL pipelines, AI agents, and web systems in a monochrome manga edition.',
+    navAria: 'Chapter Index',
+    nav: {
+      capa: '01 // COVER',
+      projetos: '02 // PROJECTS',
+      arsenal: '03 // ARSENAL',
+      contato: '04 // CONTACT',
+    },
+    langLabel: '⇄ PT',
+    langTitle: 'View in Portuguese',
+    langAria: 'View this page in Portuguese',
+    inkAria: 'Toggle Inverted Ink Mode',
+    inkNormal: 'INVERTED INK',
+    inkInverted: 'PAPER MODE',
+    hero: {
+      metaLeft: 'VOL. 01 — SOFTWARE ENGINEERING & AUTOMATION',
+      metaRight: 'PG. 01 // COVER',
+      kicker: 'CHAPTER 01 • INFORMATION SYSTEMS — UFLA',
+      subtitle: 'Software Engineer, Automation & Full-Stack Systems.',
+      desc: 'I build resilient data pipelines, autonomous AI assistants, and high-precision web applications. Clean architecture, dry execution, and zero visual noise.',
+      ctaProjects: 'EXPLORE PROJECTS',
+      ctaContact: 'START CONTACT',
+      ctaCv: 'DOWNLOAD CV (PDF)',
+      statusLeft: 'STATUS // OPERATIONAL',
+      statusRight: '[ONLINE]',
+      editorialArtAria: 'High-contrast manga-style editorial illustration',
+      focusLeft: 'FOCUS: BACK-END • AI • WEB',
+      focusRight: 'BR // MG',
+      directiveLabel: '// EXECUTION DIRECTIVE',
+      directiveQuote: '“CODE WITHOUT EXCESS. AUTOMATION THAT CUTS THE BOTTLENECK AT THE ROOT.”',
+      cut1Label: 'OPERATIONAL TIME IN LOGISTICS & ETL',
+      cut2Label: 'WEB ARCHITECTURE, APIS & AI AGENTS',
+      cut3Title: 'LAVRAS, MG — BRAZIL',
+      cut3Sub: 'AVAILABLE FOR PROJECTS & ROLES',
+    },
+    projectsSection: {
+      metaLeft: 'CHAPTER 02 — MISSION FILES & SYSTEMS',
+      metaRight: 'PG. 02 // PROJECTS',
+      heading: 'SELECTED PROJECTS',
+      hint: 'CLICK ANY PANEL TO OPEN THE FULL TECHNICAL DOSSIER, ARCHITECTURE, AND RESULTS.',
+      inspect: 'INSPECT DOSSIER ↗',
+      cards: {
+        marisa: {
+          badge: '★ FEATURED • PANEL 01',
+          cat: '[AI & PERSONAL AUTOMATION]',
+          period: '2025 — 2026',
+          title: 'MARISA ASSISTANT',
+          descStart: 'Smart personal assistant bot orchestrated with ',
+          b1: 'Gemini API',
+          mid1: ', ',
+          b2: 'Supabase',
+          mid2: ', real-time webhooks, and two-way sync via ',
+          b3: 'iCloud CalDAV',
+          descEnd: ' to automate academic schedules and personal finance tracking.',
+        },
+        etl: {
+          cat: '[DATA ENGINEERING • PANEL 02]',
+          impact: 'IMPACT: -60%',
+          title: 'ETL CONSOLIDATOR',
+          descStart: 'Automated pipeline to extract, clean, and consolidate logistics spreadsheets in ',
+          b1: 'Python & Pandas',
+          descEnd: ', cutting operational processing time by 60% at a distribution center.',
+        },
+        setas: {
+          cat: '[GAME DEV • PANEL 03]',
+          tag: '2D PIXEL-ART',
+          title: 'THE ARROW FACTORY',
+          desc: 'Industrial 2D pixel-art puzzle game with logical conveyor-belt routing mechanics, deterministic state machines, and high-contrast retro aesthetics.',
+        },
+        rds: {
+          cat: '[AGENCY & WEB PLATFORM • PANEL 04]',
+          tag: 'CAUAROCHA.DEV',
+          svgCta: 'CUSTOM SOLUTIONS ↗',
+          title: 'RDS DIGITAL SOLUTIONS',
+          descStart: 'Digital agency and platform (',
+          b1: 'cauarocha.dev',
+          descEnd: ') focused on custom web systems, high-conversion landing pages, and performance-driven engineering.',
+        },
+      },
+    },
+    arsenal: {
+      metaLeft: 'CHAPTER 03 — EQUIPMENT & TECH STACK',
+      metaRight: 'PG. 03 // ARSENAL',
+      heading: 'TECHNICAL ARSENAL',
+      badge: 'PRODUCTION TOOLS // ZERO BLOAT',
+      q1: { code: 'PANEL A', title: 'LANGUAGES' },
+      q2: {
+        code: 'PANEL B',
+        title: 'FRONT-END & UI',
+        html5: 'SEMANTIC HTML5',
+        foot: 'RESPONSIVE INTERFACES & DESIGN SYSTEMS',
+      },
+      q3: {
+        code: 'PANEL C',
+        title: 'BACK-END & DATA',
+        foot: 'APIS, WEBHOOKS & RESILIENT SCRAPING',
+      },
+      q4: {
+        code: 'PANEL D',
+        title: 'INFRA & AI',
+        etl: 'AUTOMATION / ETL',
+        foot: 'AUTONOMOUS AGENTS & WORKFLOWS',
+      },
+    },
+    contact: {
+      metaLeft: 'CHAPTER 04 — DIRECT TRANSMISSION & CLOSING',
+      metaRight: 'PG. 04 // END OF VOL. 01',
+      badge: 'OPEN CHANNEL • FAST RESPONSE',
+      heading: "LET'S BUILD SOMETHING SOLID.",
+      desc: 'Have an operational bottleneck to automate, a web product to ship, or a software engineering opportunity? Send your message directly.',
+      github: 'GITHUB // REPOSITORIES',
+      linkedin: 'LINKEDIN // PROFESSIONAL PROFILE',
+      resume: 'DOWNLOAD RÉSUMÉ // PDF',
+      copyBadge: '[COPY]',
+      copiedBadge: '[COPIED!]',
+      formMetaLeft: 'MESSAGE TRANSMISSION',
+      formMetaRight: 'FORM. 01',
+      labelName: '01. YOUR NAME *',
+      placeholderName: 'e.g. Alex Carter',
+      labelEmail: '02. YOUR EMAIL *',
+      placeholderEmail: 'you@company.com',
+      labelSubject: '03. SCOPE / SUBJECT',
+      subjects: [
+        { value: 'AUTOMATION', label: 'AUTOMATION & AI PIPELINES' },
+        { value: 'FULLSTACK', label: 'FULL-STACK WEB DEVELOPMENT' },
+        { value: 'OPPORTUNITY', label: 'OPPORTUNITY / RECRUITING' },
+        { value: 'OTHER', label: 'OTHER SUBJECT' },
+      ],
+      labelMessage: '04. MISSION BRIEFING *',
+      placeholderMessage: 'Briefly describe the goal, timeline, or technical challenge...',
+      submitBtn: 'SEND TRANSMISSION →',
+      feedbackText: 'SENT! // OPENING EMAIL',
+      feedbackFallback: 'Open email client manually ↗',
+      copyright: '© 2026 CAUÃ ROCHA — ALL RIGHTS RESERVED',
+      continues: 'TO BE CONTINUED...',
+    },
+    modal: {
+      defaultTag: 'TECHNICAL DOSSIER // PANEL 01',
+      defaultTitle: 'PROJECT TITLE',
+      defaultSummary: 'Detailed description.',
+      closeBtn: 'CLOSE [ESC] ✕',
+      archTitle: 'ARCHITECTURE & FLOW',
+      impactTitle: 'IMPACT & METRICS',
+      stackLabel: 'STACK USED:',
+      defaultLink: 'REQUEST DEMO / DETAILS ↗',
+      backBtn: 'BACK TO PAGE',
+    },
+    projectsData: {
+      marisa: {
+        tag: 'TECHNICAL DOSSIER // PANEL 01 — AI & AUTOMATION',
+        title: 'MARISA ASSISTANT',
+        summary:
+          'Autonomous personal assistant built to centralize Information Systems university deadlines (UFLA) and personal finance logs in a fast conversational interface.',
+        arch: 'Python orchestration connected to the Gemini API for natural-language parsing, structured persistence on Supabase (PostgreSQL), webhook triggers, and two-way event sync via the iCloud CalDAV protocol.',
+        impact:
+          'Eliminates repetitive manual entry: schedules and financial records are processed in seconds from short commands with automatic schedule-conflict checks.',
+        stack: ['PYTHON', 'GEMINI API', 'SUPABASE', 'POSTGRESQL', 'WEBHOOKS', 'ICLOUD CALDAV'],
+        linkText: 'REQUEST ARCHITECTURE ↗',
+        linkHref: '#contato',
+      },
+      etl: {
+        tag: 'TECHNICAL DOSSIER // PANEL 02 — DATA ENGINEERING',
+        title: 'ETL CONSOLIDATOR',
+        summary:
+          'Operational automation system engineered to remove manual bottlenecks when consolidating reports and movement spreadsheets at a logistics distribution center.',
+        arch: 'ETL pipeline built in Python and Pandas with automated ingestion from multiple heterogeneous sources, schema cleaning, business-rule joins, and standardized audit-ready exports.',
+        impact:
+          'Proven 60% reduction in daily operational processing time, mitigating manual typing errors and freeing the team for strategic analysis.',
+        stack: ['PYTHON', 'PANDAS', 'ETL PIPELINE', 'AUTOMATION', 'DATA CLEANING'],
+        linkText: 'DISCUSS AUTOMATION ↗',
+        linkHref: '#contato',
+      },
+      setas: {
+        tag: 'TECHNICAL DOSSIER // PANEL 03 — GAME DESIGN & LOGIC',
+        title: 'THE ARROW FACTORY',
+        summary:
+          'Industrial 2D pixel-art puzzle game where the player programs directional flows on a grid to route cargo under spatial and logical constraints.',
+        arch: 'Discrete grid-based engine with deterministic state machines for collisions, vector redirection, and step-by-step resolution, paired with original pixel-art sprites.',
+        impact:
+          'Progressive level design exercising algorithmic thinking (routing, loops, and synchronization) with immediate visual feedback and an industrial aesthetic.',
+        stack: ['GAME LOGIC', 'STATE MACHINES', '2D PIXEL-ART', 'ROUTING ALGORITHMS'],
+        linkText: 'SEE MORE PROJECTS ↗',
+        linkHref: '#contato',
+      },
+      rds: {
+        tag: 'TECHNICAL DOSSIER // PANEL 04 — WEB & PERFORMANCE',
+        title: 'RDS DIGITAL SOLUTIONS',
+        summary:
+          'Custom web engineering platform and practice (cauarocha.dev) dedicated to building high-speed digital assets, strong visual identity, and scalable architecture.',
+        arch: 'Component-driven development with TypeScript, React, and Tailwind CSS, strict focus on semantics, technical SEO, instant loads, and bespoke design systems.',
+        impact:
+          'Delivers lean web applications and landing pages with top performance scores and a crisp experience across desktop and mobile devices.',
+        stack: ['TYPESCRIPT', 'REACT', 'TAILWIND CSS', 'WEB PERFORMANCE', 'UI/UX'],
+        linkText: 'START A WEB PROJECT ↗',
+        linkHref: '#contato',
+      },
+    },
+    mailtoPrefix: {
+      subjectPrefix: '[cauarocha.dev]',
+      name: 'Name',
+      email: 'Email',
+      scope: 'Scope',
+      briefing: 'Briefing',
+    },
+  },
+};
+
+const t = copy[locale];
+const homeHref = locale === 'pt' ? '/' : '/en/';
+const resumePdfHref = locale === 'pt' ? '/resume/caua-rocha-curriculo.pdf' : '/resume/caua-rocha-resume.pdf';
+const altHref = locale === 'pt' ? '/en/' : '/';
+const altHreflang = locale === 'pt' ? 'en' : 'pt-BR';
+
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const ptURL = new URL('/', Astro.site);
 const enURL = new URL('/en/', Astro.site);
-const title = locale === 'pt' ? 'Portfólio — Cauã Rocha | Edição Mangá' : 'Portfolio — Cauã Rocha | Manga Edition';
-const description = locale === 'pt'
-  ? 'Portfólio de Cauã Rocha: engenharia de software, automação, agentes de IA e projetos em edição mangá monocromática.'
-  : 'Portfolio of Cauã Rocha: software engineering, automation, AI agents, and projects in a monochrome manga edition.';
+
+const PROJECTS_DATA = t.projectsData;
+const uiScript = {
+  inkNormal: t.inkNormal,
+  inkInverted: t.inkInverted,
+  copyBadge: t.contact.copyBadge,
+  copiedBadge: t.contact.copiedBadge,
+  mailtoPrefix: t.mailtoPrefix,
+};
 ---
 <!doctype html>
 <html lang={locale === 'pt' ? 'pt-BR' : 'en'}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{title}</title>
-    <meta name="description" content={description} />
+    <title>{t.title}</title>
+    <meta name="description" content={t.description} />
     <meta name="theme-color" content="#FFFFFF" />
     <link rel="canonical" href={canonicalURL} />
     <link rel="alternate" hreflang="pt-BR" href={ptURL} />
     <link rel="alternate" hreflang="en" href={enURL} />
     <link rel="alternate" hreflang="x-default" href={ptURL} />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
+    <meta property="og:title" content={t.title} />
+    <meta property="og:description" content={t.description} />
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:site_name" content="Cauã Rocha" />
     <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={description} />
+    <meta name="twitter:title" content={t.title} />
+    <meta name="twitter:description" content={t.description} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;0,900;1,800&family=Geist+Mono:wght@400;600;700&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet" />
-</head>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;0,900;1,900&family=Geist+Mono:wght@400;600;700&family=Geist:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script is:inline>
+      try { if (localStorage.getItem('manga-ink-mode') === 'inverted') document.documentElement.setAttribute('data-ink-mode', 'inverted'); } catch {}
+    </script>
+  </head>
   <body>
-  <header class="manga-nav">
-    <div class="nav-brand">
-      <span>VOL. 01</span>
-      <span>// CAUÃ ROCHA</span>
-    </div>
-    <nav class="nav-chapters" aria-label="Capítulos do Portfólio">
-      <a href="#cap-01" class="nav-link active" data-chapter="cap-01">01 // INÍCIO</a>
-      <a href="#cap-02" class="nav-link" data-chapter="cap-02">02 // PROJETOS</a>
-      <a href="#cap-03" class="nav-link" data-chapter="cap-03">03 // ARSENAL</a>
-      <a href="#cap-04" class="nav-link" data-chapter="cap-04">04 // CONTATO</a>
-      <button id="toggle-ink" class="ink-toggle" type="button" title="Alternar Tinta Invertida">
-        ◐ TINTA INVERTIDA
-      </button>
-    </nav>
-  </header>
+    <div class="w-full overflow-x-hidden min-h-screen flex flex-col">
+      <!-- ÍNDICE DE MANGÁ (NAVEGAÇÃO FIXA SUPERIOR) -->
+      <header class="sticky top-0 z-40 w-full border-b-[3px] border-[var(--ink)] bg-[var(--paper)]">
+        <div id="reading-progress"></div>
+        <div class="max-w-7xl mx-auto md:px-6 lg:px-8 flex flex-wrap md:flex-nowrap items-center justify-between md:h-16">
+          <div class="w-full md:w-auto px-4 md:px-0 h-14 md:h-auto flex items-center justify-between gap-2 md:contents">
+            <!-- Marca / Volume -->
+            <a href={homeHref} class="flex items-center gap-2 sm:gap-3 group shrink-0 md:order-1">
+              <span class="bg-[var(--ink)] text-[var(--paper)] font-display font-black text-xl px-2.5 py-1 tracking-wider">
+                CR//01
+              </span>
+              <span class="font-display font-black text-2xl tracking-tight hidden lg:inline">
+                CAUÃ ROCHA
+              </span>
+            </a>
 
-    <main class="manga-page">
-    <!-- CHAPTER 01: HERO SECTION -->
-    <section id="cap-01" class="chapter-section">
-      <div class="hero-grid">
-        <!-- LEFT MAIN PANEL -->
-        <div class="panel hero-main-panel">
-          <div>
-            <div class="page-meta-bar">
-              <span>CAP. 01 — ENGENHARIA &amp; AUTOMAÇÃO</span>
-              <span>PÁG. 01</span>
+            <!-- Controles (Idioma + Modo Tinta) -->
+            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0 md:order-3">
+              <a
+                href={altHref}
+                hreflang={altHreflang}
+                title={t.langTitle}
+                aria-label={t.langAria}
+                class="lang-toggle text-[11px] sm:text-xs"
+              >
+                {t.langLabel}
+              </a>
+              <button
+                id="ink-toggle-btn"
+                type="button"
+                aria-label={t.inkAria}
+                aria-pressed="false"
+                class="border-[2.5px] border-[var(--ink)] px-2 sm:px-2.5 py-1.5 font-mono-tech text-[11px] sm:text-xs font-bold uppercase flex items-center gap-1.5 hover:bg-[var(--ink)] hover:text-[var(--paper)] transition-none cursor-pointer whitespace-nowrap"
+              >
+                <span id="ink-icon" class="inline-block w-3 h-3 border-2 border-current bg-current shrink-0"></span>
+                <span id="ink-label">{t.inkNormal}</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Índice de Capítulos -->
+          <nav
+            aria-label={t.navAria}
+            class="w-full md:w-auto border-t-2 border-[var(--ink)] md:border-t-0 px-4 md:px-0 py-1.5 md:py-0 overflow-x-auto whitespace-nowrap flex items-center gap-1 lg:gap-2 font-mono-tech text-[11px] sm:text-xs font-bold md:order-2"
+          >
+            <a href="#capa" data-nav="capa" class="nav-chapter-link active">{t.nav.capa}</a>
+            <a href="#projetos" data-nav="projetos" class="nav-chapter-link">{t.nav.projetos}</a>
+            <a href="#arsenal" data-nav="arsenal" class="nav-chapter-link">{t.nav.arsenal}</a>
+            <a href="#contato" data-nav="contato" class="nav-chapter-link">{t.nav.contato}</a>
+          </nav>
+        </div>
+      </header>
+
+      <!-- CONTEÚDO PRINCIPAL (PÁGINA DE MANGÁ) -->
+      <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 flex flex-col gap-12 sm:gap-16">
+        <!-- CAPÍTULO 01: HERO SECTION -->
+        <section id="capa" class="scroll-mt-28 md:scroll-mt-24">
+          <div class="manga-meta-bar">
+            <span>{t.hero.metaLeft}</span>
+            <span>{t.hero.metaRight}</span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-stretch">
+            <!-- QUADRO PRINCIPAL (Esquerda - 8 Colunas) -->
+            <div class="lg:col-span-8 manga-panel p-6 sm:p-10 flex flex-col justify-between overflow-visible">
+              <div
+                class="manga-sfx text-5xl sm:text-7xl absolute -top-6 right-3 sm:-right-5 -rotate-3"
+                aria-hidden="true"
+              >
+                DUM!!
+              </div>
+
+              <div>
+                <div class="inline-block border-2 border-[var(--ink)] px-3 py-1 font-mono-tech text-xs font-bold mb-6">
+                  {t.hero.kicker}
+                </div>
+
+                <h1 class="font-display font-black text-6xl sm:text-8xl lg:text-[6.8rem] tracking-tight mb-6 lg:-mr-12 relative z-20">
+                  CAUÃ<br />ROCHA
+                </h1>
+
+                <p class="font-mono-tech text-sm sm:text-base font-bold uppercase tracking-wide border-l-[4px] border-[var(--ink)] pl-4 mb-6 max-w-xl">
+                  {t.hero.subtitle}
+                </p>
+
+                <p class="text-base sm:text-lg leading-relaxed max-w-2xl mb-8">
+                  {t.hero.desc}
+                </p>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-4 pt-4 border-t-[3px] border-[var(--ink)]">
+                <a href="#projetos" class="manga-btn-solid text-xl sm:text-2xl">
+                  {t.hero.ctaProjects} <span>↓</span>
+                </a>
+                <a href="#contato" class="manga-btn text-xl sm:text-2xl">
+                  {t.hero.ctaContact} <span>↗</span>
+                </a>
+                <a href={resumePdfHref} download class="manga-btn text-xl sm:text-2xl">
+                  {t.hero.ctaCv} <span>↓</span>
+                </a>
+              </div>
             </div>
 
-            <div class="hero-kicker">[SISTEMAS DE INFORMAÇÃO // UFLA]</div>
+            <!-- COLUNA DIREITA: QUADRO VERTICAL + CLOSE-UP EDITORIAL (4 Colunas) -->
+            <div class="lg:col-span-4 flex flex-col gap-5 sm:gap-6">
+              <div class="manga-panel-solid p-5 flex-1 flex flex-col justify-between min-h-[280px] overflow-hidden">
+                <div class="flex justify-between items-center font-mono-tech text-xs font-bold border-b-2 border-[var(--paper)] pb-2">
+                  <span>{t.hero.statusLeft}</span>
+                  <span>{t.hero.statusRight}</span>
+                </div>
 
-            <h1 class="hero-title">
-              CAUÃ<br>
-              <span class="invert-word">ROCHA</span>
-            </h1>
+                <div class="my-4 flex items-center justify-center">
+                  <MangaEditorialArt ariaLabel={t.hero.editorialArtAria} />
+                </div>
 
-            <p class="hero-desc">
-              Desenvolvedor de Software, Automação e Agentes de IA. Construo sistemas diretos ao ponto — de pipelines ETL e bots integrados a aplicações web de alto contraste.
+                <div class="font-mono-tech text-xs flex justify-between items-end pt-2 border-t-2 border-[var(--paper)]">
+                  <span>{t.hero.focusLeft}</span>
+                  <span class="font-bold">{t.hero.focusRight}</span>
+                </div>
+              </div>
+
+              <div class="manga-panel p-5">
+                <div class="font-mono-tech text-[11px] font-bold uppercase mb-2">
+                  {t.hero.directiveLabel}
+                </div>
+                <p class="font-display font-extrabold text-2xl sm:text-3xl tracking-tight">
+                  {t.hero.directiveQuote}
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- FAIXA WIDESCREEN CUT 01 -->
+          <div class="mt-5 sm:mt-6 manga-panel-solid p-4 sm:px-8 sm:py-5 grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
+            <div class="flex items-center gap-3 border-b-2 md:border-b-0 md:border-r-2 border-[var(--paper)] pb-3 md:pb-0 md:pr-4">
+              <span class="font-display font-black text-4xl sm:text-5xl">-60%</span>
+              <span class="font-mono-tech text-xs font-bold leading-snug">
+                {t.hero.cut1Label}
+              </span>
+            </div>
+            <div class="flex items-center gap-3 border-b-2 md:border-b-0 md:border-r-2 border-[var(--paper)] pb-3 md:pb-0 md:pr-4">
+              <span class="font-display font-black text-3xl sm:text-4xl">FULL-STACK</span>
+              <span class="font-mono-tech text-xs font-bold leading-snug">
+                {t.hero.cut2Label}
+              </span>
+            </div>
+            <div class="flex items-center justify-between md:justify-end gap-3">
+              <div class="text-left md:text-right">
+                <div class="font-display font-black text-2xl sm:text-3xl">{t.hero.cut3Title}</div>
+                <div class="font-mono-tech text-xs">{t.hero.cut3Sub}</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- CAPÍTULO 02: PROJETOS SELECIONADOS -->
+        <section id="projetos" class="scroll-mt-28 md:scroll-mt-24">
+          <div class="manga-meta-bar">
+            <span>{t.projectsSection.metaLeft}</span>
+            <span>{t.projectsSection.metaRight}</span>
+          </div>
+
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+            <div>
+              <h2 class="font-display font-black text-5xl sm:text-7xl tracking-tight">
+                {t.projectsSection.heading}
+              </h2>
+            </div>
+            <p class="font-mono-tech text-xs sm:text-sm max-w-md border-l-[3px] border-[var(--ink)] pl-3">
+              {t.projectsSection.hint}
             </p>
           </div>
 
-          <div class="hero-actions">
-            <a href="#cap-02" class="btn-manga">EXPLORAR ARQUIVOS ↘</a>
-            <a href="#cap-04" class="btn-manga btn-manga-secondary">INICIAR CONTATO ↗</a>
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-6 relative">
+            <div
+              class="manga-sfx text-5xl sm:text-6xl hidden lg:block absolute top-[46%] left-[55%] -translate-x-1/2 -translate-y-1/2 -rotate-3"
+              aria-hidden="true"
+            >
+              SHING!
+            </div>
+
+            <!-- PROJETO 01: MARISA ASSISTANT (7 Colunas) -->
+            <article
+              data-project="marisa"
+              class="md:col-span-7 manga-panel manga-card-interactive p-6 sm:p-8 flex flex-col justify-between overflow-visible"
+            >
+              <div class="absolute -top-4 left-6 bg-[var(--ink)] text-[var(--paper)] border-2 border-[var(--ink)] px-3 py-0.5 font-mono-tech text-xs font-bold uppercase">
+                {t.projectsSection.cards.marisa.badge}
+              </div>
+
+              <div>
+                <div class="flex justify-between items-center font-mono-tech text-xs font-bold mb-4 pt-1">
+                  <span>{t.projectsSection.cards.marisa.cat}</span>
+                  <span>{t.projectsSection.cards.marisa.period}</span>
+                </div>
+
+                <div class="project-art-box border-[3px] border-[var(--ink)] bg-[var(--paper)] mb-5 overflow-hidden">
+                  <svg viewBox="0 0 520 180" class="w-full h-40 sm:h-44 block" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="520" height="180" fill="var(--paper)" />
+                    <polygon points="0,0 240,0 180,180 0,180" fill="var(--ink)" />
+                    <circle cx="130" cy="90" r="46" stroke="var(--paper)" stroke-width="5" />
+                    <circle cx="130" cy="90" r="14" fill="var(--paper)" />
+                    <line x1="176" y1="90" x2="490" y2="90" stroke="var(--ink)" stroke-width="4" />
+                    <rect x="270" y="34" width="210" height="36" fill="var(--ink)" />
+                    <text x="284" y="57" fill="var(--paper)" font-family="Geist Mono, monospace" font-size="13" font-weight="700">GEMINI API // WEBHOOKS</text>
+                    <rect x="270" y="110" width="210" height="36" stroke="var(--ink)" stroke-width="3" fill="var(--paper)" />
+                    <text x="284" y="133" fill="var(--ink)" font-family="Geist Mono, monospace" font-size="13" font-weight="700">ICLOUD CALDAV + SUPABASE</text>
+                  </svg>
+                </div>
+
+                <h3 class="font-display font-black text-4xl sm:text-5xl mb-3">
+                  {t.projectsSection.cards.marisa.title}
+                </h3>
+
+                <p class="text-sm sm:text-base leading-relaxed mb-6">
+                  {t.projectsSection.cards.marisa.descStart}<strong>{t.projectsSection.cards.marisa.b1}</strong>{t.projectsSection.cards.marisa.mid1}<strong>{t.projectsSection.cards.marisa.b2}</strong>{t.projectsSection.cards.marisa.mid2}<strong>{t.projectsSection.cards.marisa.b3}</strong>{t.projectsSection.cards.marisa.descEnd}
+                </p>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t-[3px] border-[var(--ink)]">
+                <div class="flex flex-wrap gap-1.5 font-mono-tech text-[11px] font-bold">
+                  <span class="border-2 border-[var(--ink)] px-2 py-0.5">PYTHON</span>
+                  <span class="border-2 border-[var(--ink)] px-2 py-0.5">GEMINI API</span>
+                  <span class="border-2 border-[var(--ink)] px-2 py-0.5">SUPABASE</span>
+                  <span class="border-2 border-[var(--ink)] px-2 py-0.5">CALDAV</span>
+                </div>
+                <span class="font-display font-black text-xl underline decoration-2 underline-offset-4">
+                  {t.projectsSection.inspect}
+                </span>
+              </div>
+            </article>
+
+            <!-- PROJETO 02: CONSOLIDADOR ETL (5 Colunas - Bloco Sólido Invertido) -->
+            <article
+              data-project="etl"
+              class="md:col-span-5 manga-panel-solid manga-card-interactive p-6 sm:p-8 flex flex-col justify-between"
+            >
+              <div>
+                <div class="flex justify-between items-center font-mono-tech text-xs font-bold mb-4">
+                  <span>{t.projectsSection.cards.etl.cat}</span>
+                  <span>{t.projectsSection.cards.etl.impact}</span>
+                </div>
+
+                <div class="border-[3px] border-[var(--paper)] bg-[var(--ink)] mb-5 p-4">
+                  <svg viewBox="0 0 360 150" class="w-full h-36 block" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="10" y="20" width="80" height="110" stroke="var(--paper)" stroke-width="3" />
+                    <line x1="22" y1="45" x2="78" y2="45" stroke="var(--paper)" stroke-width="3" />
+                    <line x1="22" y1="68" x2="78" y2="68" stroke="var(--paper)" stroke-width="3" />
+                    <line x1="22" y1="91" x2="65" y2="91" stroke="var(--paper)" stroke-width="3" />
+                    <polygon points="115,65 165,65 165,48 198,75 165,102 165,85 115,85" fill="var(--paper)" />
+                    <rect x="220" y="35" width="130" height="80" fill="var(--paper)" />
+                    <text x="236" y="83" fill="var(--ink)" font-family="Barlow Condensed, sans-serif" font-size="38" font-weight="900">-60% TIME</text>
+                  </svg>
+                </div>
+
+                <h3 class="font-display font-black text-4xl sm:text-5xl mb-3">
+                  {t.projectsSection.cards.etl.title}
+                </h3>
+
+                <p class="text-sm sm:text-base leading-relaxed mb-6">
+                  {t.projectsSection.cards.etl.descStart}<strong>{t.projectsSection.cards.etl.b1}</strong>{t.projectsSection.cards.etl.descEnd}
+                </p>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t-[3px] border-[var(--paper)]">
+                <div class="flex flex-wrap gap-1.5 font-mono-tech text-[11px] font-bold">
+                  <span class="border-2 border-[var(--paper)] px-2 py-0.5">PYTHON</span>
+                  <span class="border-2 border-[var(--paper)] px-2 py-0.5">PANDAS</span>
+                  <span class="border-2 border-[var(--paper)] px-2 py-0.5">ETL</span>
+                </div>
+                <span class="font-display font-black text-xl underline decoration-2 underline-offset-4">
+                  {t.projectsSection.inspect}
+                </span>
+              </div>
+            </article>
+
+            <!-- PROJETO 03: A FÁBRICA DE SETAS (5 Colunas) -->
+            <article
+              data-project="setas"
+              class="md:col-span-5 manga-panel manga-card-interactive p-6 sm:p-8 flex flex-col justify-between"
+            >
+              <div>
+                <div class="flex justify-between items-center font-mono-tech text-xs font-bold mb-4">
+                  <span>{t.projectsSection.cards.setas.cat}</span>
+                  <span>{t.projectsSection.cards.setas.tag}</span>
+                </div>
+
+                <div class="project-art-box border-[3px] border-[var(--ink)] bg-[var(--paper)] mb-5 overflow-hidden">
+                  <svg viewBox="0 0 360 150" class="w-full h-36 block" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="360" height="150" fill="var(--paper)" />
+                    <path d="M60 0V150M120 0V150M180 0V150M240 0V150M300 0V150M0 50H360M0 100H360" stroke="var(--ink)" stroke-width="2" />
+                    <polygon points="75,65 105,65 105,55 125,75 105,95 105,85 75,85" fill="var(--ink)" />
+                    <polygon points="195,65 225,65 225,55 245,75 225,95 225,85 195,85" fill="var(--ink)" />
+                    <rect x="255" y="55" width="40" height="40" fill="var(--ink)" />
+                    <rect x="265" y="65" width="20" height="20" fill="var(--paper)" />
+                  </svg>
+                </div>
+
+                <h3 class="font-display font-black text-4xl sm:text-5xl mb-3">
+                  {t.projectsSection.cards.setas.title}
+                </h3>
+
+                <p class="text-sm sm:text-base leading-relaxed mb-6">
+                  {t.projectsSection.cards.setas.desc}
+                </p>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t-[3px] border-[var(--ink)]">
+                <div class="flex flex-wrap gap-1.5 font-mono-tech text-[11px] font-bold">
+                  <span class="border-2 border-[var(--ink)] px-2 py-0.5">GAME LOGIC</span>
+                  <span class="border-2 border-[var(--ink)] px-2 py-0.5">PIXEL-ART</span>
+                  <span class="border-2 border-[var(--ink)] px-2 py-0.5">2D ENGINE</span>
+                </div>
+                <span class="font-display font-black text-xl underline decoration-2 underline-offset-4">
+                  {t.projectsSection.inspect}
+                </span>
+              </div>
+            </article>
+
+            <!-- PROJETO 04: RDS DIGITAL SOLUTIONS (7 Colunas) -->
+            <article
+              data-project="rds"
+              class="md:col-span-7 manga-panel manga-card-interactive p-6 sm:p-8 flex flex-col justify-between"
+            >
+              <div>
+                <div class="flex justify-between items-center font-mono-tech text-xs font-bold mb-4">
+                  <span>{t.projectsSection.cards.rds.cat}</span>
+                  <span>{t.projectsSection.cards.rds.tag}</span>
+                </div>
+
+                <div class="project-art-box border-[3px] border-[var(--ink)] bg-[var(--paper)] mb-5 overflow-hidden">
+                  <svg viewBox="0 0 520 150" class="w-full h-36 block" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="520" height="150" fill="var(--paper)" />
+                    <rect x="20" y="20" width="480" height="26" fill="var(--ink)" />
+                    <circle cx="36" cy="33" r="4" fill="var(--paper)" />
+                    <circle cx="50" cy="33" r="4" fill="var(--paper)" />
+                    <text x="72" y="37" fill="var(--paper)" font-family="Geist Mono, monospace" font-size="11" font-weight="700">HTTPS://CAUAROCHA.DEV // RDS DIGITAL SOLUTIONS</text>
+                    <rect x="20" y="58" width="220" height="72" stroke="var(--ink)" stroke-width="3" />
+                    <text x="34" y="92" fill="var(--ink)" font-family="Barlow Condensed, sans-serif" font-size="28" font-weight="900">HIGH CONVERSION</text>
+                    <text x="34" y="114" fill="var(--ink)" font-family="Geist Mono, monospace" font-size="11" font-weight="700">CORE WEB VITALS: 100/100</text>
+                    <polygon points="260,58 500,58 500,130 260,130" fill="var(--ink)" />
+                    <text x="380" y="102" text-anchor="middle" fill="var(--paper)" font-family="Barlow Condensed, sans-serif" font-size="32" font-weight="900">{t.projectsSection.cards.rds.svgCta}</text>
+                  </svg>
+                </div>
+
+                <h3 class="font-display font-black text-4xl sm:text-5xl mb-3">
+                  {t.projectsSection.cards.rds.title}
+                </h3>
+
+                <p class="text-sm sm:text-base leading-relaxed mb-6">
+                  {t.projectsSection.cards.rds.descStart}<strong>{t.projectsSection.cards.rds.b1}</strong>{t.projectsSection.cards.rds.descEnd}
+                </p>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t-[3px] border-[var(--ink)]">
+                <div class="flex flex-wrap gap-1.5 font-mono-tech text-[11px] font-bold">
+                  <span class="border-2 border-[var(--ink)] px-2 py-0.5">TYPESCRIPT</span>
+                  <span class="border-2 border-[var(--ink)] px-2 py-0.5">REACT</span>
+                  <span class="border-2 border-[var(--ink)] px-2 py-0.5">TAILWIND</span>
+                  <span class="border-2 border-[var(--ink)] px-2 py-0.5">PERFORMANCE</span>
+                </div>
+                <span class="font-display font-black text-xl underline decoration-2 underline-offset-4">
+                  {t.projectsSection.inspect}
+                </span>
+              </div>
+            </article>
           </div>
-        </div>
+        </section>
 
-        <!-- RIGHT SIDE PANELS -->
-        <div class="hero-side-stack">
-          <div class="panel panel-solid hero-visual-panel">
-            <div class="page-meta-bar">
-              <span>STATUS // OPERACIONAL</span>
-              <span>[ONLINE]</span>
-            </div>
-
-            <!-- HIGH-CONTRAST MANGA VECTOR MASCOT (NO EXTERNAL ASSETS) -->
-            <div class="manga-silhouette-art" aria-hidden="true">
-              <CauaMascot />
-            </div>
-
-            <div class="page-meta-bar" style="margin-bottom:0; border-bottom:none; border-top:2px solid currentColor; padding-top:8px;">
-              <span>FOCO: BACK-END • IA • WEB</span>
-              <span>BR // MG</span>
-            </div>
-
-            <div class="sfx hero-sfx-dum">DUM!!</div>
+        <!-- CAPÍTULO 03: ARSENAL TÉCNICO -->
+        <section id="arsenal" class="scroll-mt-28 md:scroll-mt-24">
+          <div class="manga-meta-bar">
+            <span>{t.arsenal.metaLeft}</span>
+            <span>{t.arsenal.metaRight}</span>
           </div>
 
-          <div class="panel hero-specs-panel">
-            <div class="spec-item">
-              <div class="spec-label">EFICIÊNCIA ETL</div>
-              <div class="spec-val">-60% TEMPO</div>
-            </div>
-            <div class="spec-item">
-              <div class="spec-label">STACK CORE</div>
-              <div class="spec-val">PYTHON / TS</div>
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+            <h2 class="font-display font-black text-5xl sm:text-7xl tracking-tight">
+              {t.arsenal.heading}
+            </h2>
+            <div class="font-mono-tech text-xs font-bold border-2 border-[var(--ink)] px-3 py-1.5">
+              {t.arsenal.badge}
             </div>
           </div>
-        </div>
-      </div>
-    </section>
 
-    <!-- WIDESCREEN CINEMATIC CUT -->
-    <div class="widescreen-cut">
-      <div class="widescreen-quote">“CÓDIGO LIMPO. CONTRASTE MÁXIMO. ZERO BOILERPLATE.”</div>
-      <div class="widescreen-tag">ARC 02 // ARQUIVOS DE MISSÃO</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+            <!-- Quadro A -->
+            <div class="manga-panel p-6 flex flex-col justify-between">
+              <div>
+                <div class="flex justify-between items-center font-mono-tech text-xs font-bold border-b-2 border-[var(--ink)] pb-2 mb-4">
+                  <span>{t.arsenal.q1.code}</span>
+                  <span>01/04</span>
+                </div>
+                <h3 class="font-display font-black text-3xl mb-4">{t.arsenal.q1.title}</h3>
+                <ul class="space-y-2 font-mono-tech text-sm font-bold">
+                  <li class="flex items-center justify-between border-b border-[var(--ink)] pb-1">
+                    <span>PYTHON</span><span>■</span>
+                  </li>
+                  <li class="flex items-center justify-between border-b border-[var(--ink)] pb-1">
+                    <span>TYPESCRIPT</span><span>■</span>
+                  </li>
+                  <li class="flex items-center justify-between border-b border-[var(--ink)] pb-1">
+                    <span>JAVASCRIPT</span><span>■</span>
+                  </li>
+                  <li class="flex items-center justify-between border-b border-[var(--ink)] pb-1">
+                    <span>SQL</span><span>■</span>
+                  </li>
+                  <li class="flex items-center justify-between border-b border-[var(--ink)] pb-1">
+                    <span>JAVA</span><span>□</span>
+                  </li>
+                  <li class="flex items-center justify-between">
+                    <span>C++</span><span>□</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Quadro B -->
+            <div class="manga-panel p-6 flex flex-col justify-between">
+              <div>
+                <div class="flex justify-between items-center font-mono-tech text-xs font-bold border-b-2 border-[var(--ink)] pb-2 mb-4">
+                  <span>{t.arsenal.q2.code}</span>
+                  <span>02/04</span>
+                </div>
+                <h3 class="font-display font-black text-3xl mb-4">{t.arsenal.q2.title}</h3>
+                <ul class="space-y-2 font-mono-tech text-sm font-bold">
+                  <li class="flex items-center justify-between border-b border-[var(--ink)] pb-1">
+                    <span>REACT</span><span>■</span>
+                  </li>
+                  <li class="flex items-center justify-between border-b border-[var(--ink)] pb-1">
+                    <span>TAILWIND CSS</span><span>■</span>
+                  </li>
+                  <li class="flex items-center justify-between border-b border-[var(--ink)] pb-1">
+                    <span>{t.arsenal.q2.html5}</span><span>■</span>
+                  </li>
+                  <li class="flex items-center justify-between">
+                    <span>CSS3 / GRID</span><span>■</span>
+                  </li>
+                </ul>
+              </div>
+              <div class="mt-6 pt-3 border-t-2 border-[var(--ink)] font-mono-tech text-[11px]">
+                {t.arsenal.q2.foot}
+              </div>
+            </div>
+
+            <!-- Quadro C (Invertido) -->
+            <div class="manga-panel-solid p-6 flex flex-col justify-between">
+              <div>
+                <div class="flex justify-between items-center font-mono-tech text-xs font-bold border-b-2 border-[var(--paper)] pb-2 mb-4">
+                  <span>{t.arsenal.q3.code}</span>
+                  <span>03/04</span>
+                </div>
+                <h3 class="font-display font-black text-3xl mb-4">{t.arsenal.q3.title}</h3>
+                <ul class="space-y-2 font-mono-tech text-sm font-bold">
+                  <li class="flex items-center justify-between border-b border-[var(--paper)] pb-1">
+                    <span>POSTGRESQL</span><span>■</span>
+                  </li>
+                  <li class="flex items-center justify-between border-b border-[var(--paper)] pb-1">
+                    <span>SUPABASE</span><span>■</span>
+                  </li>
+                  <li class="flex items-center justify-between border-b border-[var(--paper)] pb-1">
+                    <span>FIREBASE</span><span>■</span>
+                  </li>
+                  <li class="flex items-center justify-between border-b border-[var(--paper)] pb-1">
+                    <span>FASTMCP</span><span>■</span>
+                  </li>
+                  <li class="flex items-center justify-between">
+                    <span>PLAYWRIGHT</span><span>■</span>
+                  </li>
+                </ul>
+              </div>
+              <div class="mt-6 pt-3 border-t-2 border-[var(--paper)] font-mono-tech text-[11px]">
+                {t.arsenal.q3.foot}
+              </div>
+            </div>
+
+            <!-- Quadro D -->
+            <div class="manga-panel p-6 flex flex-col justify-between">
+              <div>
+                <div class="flex justify-between items-center font-mono-tech text-xs font-bold border-b-2 border-[var(--ink)] pb-2 mb-4">
+                  <span>{t.arsenal.q4.code}</span>
+                  <span>04/04</span>
+                </div>
+                <h3 class="font-display font-black text-3xl mb-4">{t.arsenal.q4.title}</h3>
+                <ul class="space-y-2 font-mono-tech text-sm font-bold">
+                  <li class="flex items-center justify-between border-b border-[var(--ink)] pb-1">
+                    <span>GEMINI API</span><span>■</span>
+                  </li>
+                  <li class="flex items-center justify-between border-b border-[var(--ink)] pb-1">
+                    <span>{t.arsenal.q4.etl}</span><span>■</span>
+                  </li>
+                  <li class="flex items-center justify-between border-b border-[var(--ink)] pb-1">
+                    <span>LINUX / CLI</span><span>■</span>
+                  </li>
+                  <li class="flex items-center justify-between">
+                    <span>GIT &amp; GITHUB</span><span>■</span>
+                  </li>
+                </ul>
+              </div>
+              <div class="mt-6 pt-3 border-t-2 border-[var(--ink)] font-mono-tech text-[11px]">
+                {t.arsenal.q4.foot}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- CAPÍTULO 04: CONTATO & ENCERRAMENTO -->
+        <section id="contato" class="scroll-mt-28 md:scroll-mt-24 relative">
+          <div class="manga-meta-bar">
+            <span>{t.contact.metaLeft}</span>
+            <span>{t.contact.metaRight}</span>
+          </div>
+
+          <div class="manga-panel-solid p-6 sm:p-10 lg:p-12 relative overflow-visible">
+            <div
+              class="manga-sfx text-5xl sm:text-7xl absolute -top-7 right-6 sm:right-12 -rotate-3"
+              aria-hidden="true"
+            >
+              ZAP!!
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+              <!-- Coluna Esquerda: Chamada e Canais Diretos -->
+              <div class="lg:col-span-5 flex flex-col justify-between h-full">
+                <div>
+                  <div class="inline-block border-2 border-[var(--paper)] px-2.5 py-0.5 font-mono-tech text-xs font-bold mb-4">
+                    {t.contact.badge}
+                  </div>
+                  <h2 class="font-display font-black text-5xl sm:text-7xl tracking-tight mb-4">
+                    {t.contact.heading}
+                  </h2>
+                  <p class="text-sm sm:text-base leading-relaxed mb-8">
+                    {t.contact.desc}
+                  </p>
+                </div>
+
+                <div class="space-y-3 font-mono-tech text-sm font-bold">
+                  <a
+                    href="https://github.com/cauarocha1"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="flex items-center justify-between border-2 border-[var(--paper)] p-3 hover:bg-[var(--paper)] hover:text-[var(--ink)] transition-none"
+                  >
+                    <span>{t.contact.github}</span>
+                    <span>↗</span>
+                  </a>
+                  <a
+                    href="https://linkedin.com/in/rochacaua/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="flex items-center justify-between border-2 border-[var(--paper)] p-3 hover:bg-[var(--paper)] hover:text-[var(--ink)] transition-none"
+                  >
+                    <span>{t.contact.linkedin}</span>
+                    <span>↗</span>
+                  </a>
+                  <a
+                    href={resumePdfHref}
+                    download
+                    class="flex items-center justify-between border-2 border-[var(--paper)] p-3 hover:bg-[var(--paper)] hover:text-[var(--ink)] transition-none"
+                  >
+                    <span>{t.contact.resume}</span>
+                    <span>↓</span>
+                  </a>
+                  <button
+                    type="button"
+                    id="copy-email-btn"
+                    class="w-full flex items-center justify-between gap-2 border-2 border-[var(--paper)] p-3 hover:bg-[var(--paper)] hover:text-[var(--ink)] transition-none cursor-pointer text-left"
+                  >
+                    <span id="email-text" class="break-all">1CAUA.ROCHA@GMAIL.COM</span>
+                    <span id="copy-badge" class="text-xs underline shrink-0">{t.contact.copyBadge}</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Coluna Direita: Formulário -->
+              <div class="lg:col-span-7 manga-panel p-6 sm:p-8 relative">
+                <div class="flex justify-between items-center font-mono-tech text-xs font-bold border-b-2 border-[var(--ink)] pb-2 mb-6">
+                  <span>{t.contact.formMetaLeft}</span>
+                  <span>{t.contact.formMetaRight}</span>
+                </div>
+
+                <form id="contact-form" class="space-y-5">
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div>
+                      <label for="sender-name" class="block font-mono-tech text-xs font-bold uppercase mb-1.5">
+                        {t.contact.labelName}
+                      </label>
+                      <input
+                        id="sender-name"
+                        type="text"
+                        required
+                        placeholder={t.contact.placeholderName}
+                        class="w-full border-[2.5px] border-[var(--ink)] bg-[var(--paper)] text-[var(--ink)] px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:shadow-[4px_4px_0px_var(--ink)]"
+                      />
+                    </div>
+                    <div>
+                      <label for="sender-email" class="block font-mono-tech text-xs font-bold uppercase mb-1.5">
+                        {t.contact.labelEmail}
+                      </label>
+                      <input
+                        id="sender-email"
+                        type="email"
+                        required
+                        placeholder={t.contact.placeholderEmail}
+                        class="w-full border-[2.5px] border-[var(--ink)] bg-[var(--paper)] text-[var(--ink)] px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:shadow-[4px_4px_0px_var(--ink)]"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label for="sender-subject" class="block font-mono-tech text-xs font-bold uppercase mb-1.5">
+                      {t.contact.labelSubject}
+                    </label>
+                    <select
+                      id="sender-subject"
+                      class="w-full border-[2.5px] border-[var(--ink)] bg-[var(--paper)] text-[var(--ink)] px-3.5 py-2.5 text-sm font-bold uppercase font-mono-tech focus:outline-none focus:shadow-[4px_4px_0px_var(--ink)]"
+                    >
+                      {t.contact.subjects.map((opt) => (
+                        <option value={opt.value}>{opt.label}</option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div>
+                    <label for="sender-message" class="block font-mono-tech text-xs font-bold uppercase mb-1.5">
+                      {t.contact.labelMessage}
+                    </label>
+                    <textarea
+                      id="sender-message"
+                      rows="4"
+                      required
+                      placeholder={t.contact.placeholderMessage}
+                      class="w-full border-[2.5px] border-[var(--ink)] bg-[var(--paper)] text-[var(--ink)] px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:shadow-[4px_4px_0px_var(--ink)] resize-none"
+                    ></textarea>
+                  </div>
+
+                  <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+                    <button type="submit" class="manga-btn-solid text-xl sm:text-2xl w-full sm:w-auto">
+                      {t.contact.submitBtn}
+                    </button>
+
+                    <div id="form-feedback" class="hidden flex flex-col gap-1.5">
+                      <div class="border-[3px] border-[var(--ink)] bg-[var(--ink)] text-[var(--paper)] px-4 py-2 font-display font-black text-2xl tracking-wider -rotate-2">
+                        {t.contact.feedbackText}
+                      </div>
+                      <a
+                        id="form-mailto-fallback"
+                        href="mailto:1caua.rocha@gmail.com"
+                        class="font-mono-tech text-xs font-bold underline underline-offset-4"
+                      >
+                        {t.contact.feedbackFallback}
+                      </a>
+                    </div>
+                  </div>
+                </form>
+              </div>
+            </div>
+
+            <div class="mt-8 pt-4 border-t-2 border-[var(--paper)] flex flex-wrap justify-between items-center gap-3 font-mono-tech text-xs font-bold">
+              <span>{t.contact.copyright}</span>
+              <span class="bg-[var(--paper)] text-[var(--ink)] px-2.5 py-0.5 font-display font-black text-base tracking-wider">
+                {t.contact.continues}
+              </span>
+            </div>
+          </div>
+        </section>
+      </main>
     </div>
 
-    <!-- CHAPTER 02: PROJECTS BENTO GRID -->
-    <section id="cap-02" class="chapter-section">
-      <div class="section-header-strip">
-        <div>
-          <span class="chapter-badge">CAPÍTULO 02</span>
-          <h2 class="section-title">PROJETOS EM DESTAQUE</h2>
+    <!-- MODAL INTERATIVO EM ESTILO QUADRO DE MANGÁ -->
+    <div
+      id="project-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title"
+      class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 manga-modal-backdrop"
+    >
+      <div class="manga-panel w-full max-w-2xl p-6 sm:p-8 relative max-h-[90vh] overflow-y-auto shadow-[10px_10px_0px_var(--ink)]">
+        <div class="flex justify-between items-center gap-2 border-b-[3px] border-[var(--ink)] pb-3 mb-5">
+          <span id="modal-tag" class="font-mono-tech text-xs font-bold uppercase">
+            {t.modal.defaultTag}
+          </span>
+          <button
+            id="close-modal-btn"
+            type="button"
+            class="border-[2.5px] border-[var(--ink)] px-3 py-1 font-mono-tech text-xs font-bold hover:bg-[var(--ink)] hover:text-[var(--paper)] cursor-pointer shrink-0"
+          >
+            {t.modal.closeBtn}
+          </button>
         </div>
-        <div style="font-family: var(--font-mono); font-size: 12px; font-weight: 700;">
-          [CLIQUE NO QUADRO PARA ABRIR O DOSSIÊ]
-        </div>
-      </div>
 
-      <div class="projects-bento">
-        <!-- PROJECT 01: FEATURED (7 COLS, SOLID BLACK) -->
-        <article class="project-card featured" data-project="marisa">
-          <div class="sfx sfx-outline" style="top: -18px; right: 18px; font-size: 32px; transform: rotate(3deg);">ZAP!!</div>
-          <div class="project-art-box">
-            <svg width="260" height="120" viewBox="0 0 260 120" fill="none">
-              <rect x="20" y="20" width="220" height="80" stroke="currentColor" stroke-width="3"/>
-              <line x1="20" y1="44" x2="240" y2="44" stroke="currentColor" stroke-width="3"/>
-              <circle cx="34" cy="32" r="4" fill="currentColor"/>
-              <circle cx="48" cy="32" r="4" fill="currentColor"/>
-              <text x="34" y="76" fill="currentColor" font-family="monospace" font-weight="bold" font-size="16">&gt; MARISA_AI // CALDAV_SYNC</text>
-            </svg>
-          </div>
-          <div class="project-body">
-            <div>
-              <div class="project-stack">[PYTHON • GEMINI API • SUPABASE • ICLOUD CALDAV]</div>
-              <h3 class="project-name" style="margin-top: 8px;">MARISA ASSISTANT</h3>
-              <p class="project-summary" style="margin-top: 10px;">
-                Assistente pessoal via Telegram com webhooks no Render, banco Supabase e sincronização bidirecional com calendário Apple iCloud para gestão de provas e finanças.
-              </p>
-            </div>
-            <div class="project-footer">
-              <span>ARQUIVO #001</span>
-              <span class="action-pill">INSPECIONAR ↗</span>
-            </div>
-          </div>
-        </article>
+        <h3 id="modal-title" class="font-display font-black text-4xl sm:text-6xl mb-4">
+          {t.modal.defaultTitle}
+        </h3>
 
-        <!-- PROJECT 02: SECONDARY (5 COLS) -->
-        <article class="project-card secondary" data-project="consolidador">
-          <div class="project-art-box">
-            <svg width="220" height="120" viewBox="0 0 220 120" fill="none">
-              <rect x="20" y="70" width="28" height="30" fill="currentColor"/>
-              <rect x="62" y="50" width="28" height="50" fill="currentColor"/>
-              <rect x="104" y="30" width="28" height="70" fill="currentColor"/>
-              <rect x="146" y="15" width="28" height="85" stroke="currentColor" stroke-width="3"/>
-              <polyline points="20,60 76,42 118,24 160,12" stroke="currentColor" stroke-width="3"/>
-            </svg>
-          </div>
-          <div class="project-body">
-            <div>
-              <div class="project-stack">[PYTHON • PANDAS • NUMPY • SAP ERP]</div>
-              <h3 class="project-name" style="margin-top: 8px;">CONSOLIDADOR LOGÍSTICO</h3>
-              <p class="project-summary" style="margin-top: 10px;">
-                Motor de consolidação de planilhas e dados operacionais desenvolvido para logística e e-commerce, cortando 60% do tempo manual.
-              </p>
-            </div>
-            <div class="project-footer">
-              <span>ARQUIVO #002</span>
-              <span class="action-pill">INSPECIONAR ↗</span>
-            </div>
-          </div>
-        </article>
+        <p id="modal-summary" class="text-base leading-relaxed mb-6">{t.modal.defaultSummary}</p>
 
-        <!-- PROJECT 03: HALF (6 COLS) -->
-        <article class="project-card half" data-project="fabrica">
-          <div class="sfx" style="bottom: -16px; left: 20px; font-size: 28px; transform: rotate(-3deg);">SHING!</div>
-          <div class="project-art-box">
-            <svg width="240" height="120" viewBox="0 0 240 120" fill="none">
-              <polygon points="50,60 95,30 95,48 160,48 160,72 95,72 95,90" fill="currentColor"/>
-              <rect x="172" y="36" width="24" height="48" stroke="currentColor" stroke-width="3"/>
-            </svg>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+          <div class="border-[2.5px] border-[var(--ink)] p-4">
+            <div class="font-mono-tech text-xs font-bold uppercase mb-2 border-b-2 border-[var(--ink)] pb-1">
+              {t.modal.archTitle}
+            </div>
+            <p id="modal-arch" class="text-sm leading-relaxed"></p>
           </div>
-          <div class="project-body">
-            <div>
-              <div class="project-stack">[GAME DEV • 2D PIXEL ART • ENGINE CUSTOM]</div>
-              <h3 class="project-name" style="margin-top: 8px;">A FÁBRICA DE SETAS</h3>
-              <p class="project-summary" style="margin-top: 10px;">
-                Jogo 2D de puzzle industrial com estética pixel-art inspirada em GBA, sprites autorais, sistema de esteiras e lógica de direcionamento.
-              </p>
+          <div class="manga-panel-solid p-4">
+            <div class="font-mono-tech text-xs font-bold uppercase mb-2 border-b-2 border-[var(--paper)] pb-1">
+              {t.modal.impactTitle}
             </div>
-            <div class="project-footer">
-              <span>ARQUIVO #003</span>
-              <span class="action-pill">INSPECIONAR ↗</span>
-            </div>
-          </div>
-        </article>
-
-        <!-- PROJECT 04: HALF (6 COLS) -->
-        <article class="project-card half" data-project="rds">
-          <div class="project-art-box">
-            <svg width="240" height="120" viewBox="0 0 240 120" fill="none">
-              <rect x="30" y="25" width="75" height="70" stroke="currentColor" stroke-width="3"/>
-              <rect x="135" y="25" width="75" height="70" fill="currentColor"/>
-              <line x1="105" y1="60" x2="135" y2="60" stroke="currentColor" stroke-width="4"/>
-            </svg>
-          </div>
-          <div class="project-body">
-            <div>
-              <div class="project-stack">[REACT • TYPESCRIPT • FASTMCP • WEB]</div>
-              <h3 class="project-name" style="margin-top: 8px;">RDS DIGITAL SOLUTIONS</h3>
-              <p class="project-summary" style="margin-top: 10px;">
-                Iniciativa de engenharia web, landing pages de alta conversão e servidores MCP personalizados para raspagem e análise de dados.
-              </p>
-            </div>
-            <div class="project-footer">
-              <span>ARQUIVO #004</span>
-              <span class="action-pill">INSPECIONAR ↗</span>
-            </div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-
-    <!-- CHAPTER 03: ARSENAL & TRAJETÓRIA -->
-    <section id="cap-03" class="chapter-section">
-      <div class="section-header-strip">
-        <div>
-          <span class="chapter-badge">CAPÍTULO 03</span>
-          <h2 class="section-title">ARSENAL &amp; TRAJETÓRIA</h2>
-        </div>
-        <div style="font-family: var(--font-mono); font-size: 12px; font-weight: 700;">
-          [ESPECIFICAÇÕES TÉCNICAS]
-        </div>
-      </div>
-
-      <div class="arsenal-grid">
-        <!-- STACK PANEL -->
-        <div class="panel">
-          <div class="page-meta-bar">
-            <span>INVENTÁRIO TÉCNICO</span>
-            <span>PÁG. 03</span>
-          </div>
-
-          <div class="stack-list">
-            <div class="stack-row">
-              <span class="stack-cat">BACK-END &amp; IA</span>
-              <span class="stack-items">Python • FastMCP • Playwright • Gemini API • C++ • Java</span>
-            </div>
-            <div class="stack-row">
-              <span class="stack-cat">FRONT-END</span>
-              <span class="stack-items">TypeScript • React • JavaScript • HTML5 • CSS3</span>
-            </div>
-            <div class="stack-row">
-              <span class="stack-cat">DADOS &amp; ERP</span>
-              <span class="stack-items">PostgreSQL • SQL • Supabase • Pandas • Power BI • SAP</span>
-            </div>
-            <div class="stack-row">
-              <span class="stack-cat">INFRA &amp; LINUX</span>
-              <span class="stack-items">Fedora • Arch Linux • Git/GitHub • Webhooks • Redes</span>
-            </div>
+            <p id="modal-impact" class="text-sm leading-relaxed"></p>
           </div>
         </div>
 
-        <!-- TIMELINE PANEL -->
-        <div class="panel">
-          <div class="page-meta-bar">
-            <span>HISTÓRICO DE CAMPO</span>
-            <span>PÁG. 04</span>
-          </div>
-
-          <div class="timeline-panels">
-            <div class="timeline-cut">
-              <span class="timeline-year">2026 — ATUAL</span>
-              <h3 class="timeline-role">BACHARELADO EM SISTEMAS DE INFORMAÇÃO</h3>
-              <p class="timeline-org">Universidade Federal de Lavras (UFLA) • Membro e Coordenador Interno no NEURON (Robótica Interativa).</p>
-            </div>
-
-            <div class="timeline-cut">
-              <span class="timeline-year">2024 — 2026</span>
-              <h3 class="timeline-role">OPERAÇÕES LOGÍSTICAS &amp; AUTOMAÇÃO</h3>
-              <p class="timeline-org">EssilorLuxottica • Automação de fluxos operacionais com Python, Excel e SAP ERP.</p>
-            </div>
-
-            <div class="timeline-cut">
-              <span class="timeline-year">2023 — 2025</span>
-              <h3 class="timeline-role">TÉCNICO EM DESENVOLVIMENTO DE SISTEMAS</h3>
-              <p class="timeline-org">Etec de Hortolândia • Medalhista OBS (Prata) e Canguru de Matemática.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- CHAPTER 04: FINAL CTA -->
-    <section id="cap-04" class="chapter-section">
-      <div class="panel panel-solid cta-panel">
-        <div class="page-meta-bar" style="width: 100%;">
-          <span>CAP. 04 — PRÓXIMO ARCO</span>
-          <span>TRANSMISSÃO DIRETA</span>
+        <div class="mb-6">
+          <div class="font-mono-tech text-xs font-bold uppercase mb-2">{t.modal.stackLabel}</div>
+          <div id="modal-stack" class="flex flex-wrap gap-2 font-mono-tech text-xs font-bold"></div>
         </div>
 
-        <h2 class="cta-title">VAMOS CONSTRUIR SEU PRÓXIMO SISTEMA.</h2>
-
-        <p style="max-width: 580px; font-size: 17px; opacity: 0.92;">
-          Disponível para projetos de desenvolvimento web, automação de processos, agentes de IA e integrações sob medida.
-        </p>
-
-        <div class="cta-links">
-          <a href="mailto:1caua.rocha@gmail.com" class="btn-manga">ENVIAR E-MAIL ↗</a>
-          <a href="https://github.com/cauarocha1" target="_blank" rel="noopener" class="btn-manga">GITHUB ↗</a>          <a href="https://linkedin.com/in/rochacaua/" target="_blank" rel="noopener" class="btn-manga">LINKEDIN ↗</a>
-          <a href="/services/" class="btn-manga">RDS SERVIÇOS ↗</a>
+        <div class="flex flex-wrap justify-between items-center gap-3 pt-4 border-t-[3px] border-[var(--ink)]">
+          <a id="modal-link" href="#contato" class="manga-btn-solid text-xl">
+            {t.modal.defaultLink}
+          </a>
+          <button id="close-modal-footer-btn" type="button" class="manga-btn text-xl">
+            {t.modal.backBtn}
+          </button>
         </div>
-
-        <div class="continua-badge">CONTINUA...</div>
-      </div>
-    </section>
-    </main>
-
-  <div id="project-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="modal-panel">
-      <button id="close-modal" class="modal-close" type="button">[X] FECHAR</button>
-      <div class="page-meta-bar" style="padding-right: 110px;">
-        <span id="modal-code">ARQUIVO #001</span>
-        <span>DOSSIÊ TÉCNICO</span>
-      </div>
-      <h3 id="modal-title" class="section-title" style="font-size: 46px; margin-top: 8px;">TÍTULO DO PROJETO</h3>
-      <p id="modal-stack" class="project-stack" style="margin-top: 8px;">[STACK]</p>
-      <p id="modal-desc" style="margin-top: 16px; font-size: 16px; line-height: 1.6;"></p>
-
-      <div class="modal-metrics" id="modal-metrics"></div>
-
-      <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 20px;">
-        <a id="modal-link" href="#cap-04" class="btn-manga" style="font-size: 18px; padding: 10px 20px;">SOLICITAR DEMONSTRAÇÃO ↗</a>
       </div>
     </div>
-  </div>
 
-    <script is:inline>
-    const projectData = {
-      marisa: {
-        code: 'ARQUIVO #001 // AUTOMAÇÃO & IA',
-        title: 'MARISA ASSISTANT',
-        stack: '[PYTHON • GEMINI API • SUPABASE • RENDER • ICLOUD CALDAV]',
-        desc: 'Bot assistente pessoal arquitetado para interpretar comandos em linguagem natural via Telegram, registrar lançamentos financeiros mensais no Supabase e sincronizar automaticamente datas de provas universitárias no calendário Apple iCloud via protocolo CalDAV.',
-        metrics: [
-          { label: 'INTEGRAÇÃO', val: 'CALDAV + BOT' },
-          { label: 'PERSISTÊNCIA', val: 'SUPABASE SQL' },
-          { label: 'LATÊNCIA', val: 'WEBHOOK REALTIME' }
-        ]
-      },
-      consolidador: {
-        code: 'ARQUIVO #002 // PIPELINE ETL',
-        title: 'CONSOLIDADOR LOGÍSTICO',
-        stack: '[PYTHON • PANDAS • NUMPY • SAP ERP]',
-        desc: 'Script de automação e saneamento de dados criado para unificar relatórios extraídos do SAP ERP e planilhas de controle logístico, eliminando retrabalho manual de conferência e padronizando indicadores operacionais.',
-        metrics: [
-          { label: 'GANHO OPERACIONAL', val: '-60% TEMPO' },
-          { label: 'PROCESSAMENTO', val: 'BATCH PANDAS' },
-          { label: 'CONFIABILIDADE', val: 'ZERO ERRO MANUAL' }
-        ]
-      },
-      fabrica: {
-        code: 'ARQUIVO #003 // GAME DESIGN 2D',
-        title: 'A FÁBRICA DE SETAS',
-        stack: '[2D PIXEL ART • ENGINE CUSTOM • LEVEL DESIGN]',
-        desc: 'Jogo de quebra-cabeça 2D ambientado em uma linha de montagem industrial. Conta com sprites customizados em pixel art, paletas inspiradas no Game Boy Advance e mecânicas progressivas de redirecionamento de fluxo.',
-        metrics: [
-          { label: 'ESTÉTICA', val: 'GBA PIXEL ART' },
-          { label: 'GÊNERO', val: 'FACTORY PUZZLE' },
-          { label: 'ASSETS', val: '100% AUTORAIS' }
-        ]
-      },
-      rds: {
-        code: 'ARQUIVO #004 // ENGENHARIA WEB & MCP',
-        title: 'RDS DIGITAL SOLUTIONS',
-        stack: '[REACT • TYPESCRIPT • FASTMCP • PLAYWRIGHT]',
-        desc: 'Frente de desenvolvimento de soluções digitais sob medida: criação de landing pages de alta performance, fluxos Kanban automatizados e servidores Model Context Protocol (MCP) em Python para coleta e análise inteligente de dados.',
-        metrics: [
-          { label: 'DOMÍNIO', val: 'CAUA.DEV/SERVICES' },
-          { label: 'PROTOCOLO', val: 'FASTMCP SERVER' },
-          { label: 'ENTREGA', val: 'END-TO-END' }
-        ]
-      }
-    };
-
-      var modal = document.getElementById('project-modal');
-      var closeBtn = document.getElementById('close-modal');
-      var modalLink = document.getElementById('modal-link');
-      function closeModal() { if (modal) modal.classList.remove('open'); }
-      document.querySelectorAll('.project-card').forEach(function (card) {
-        card.addEventListener('click', function () {
-          var data = projectData[card.getAttribute('data-project')];
-          if (!data || !modal) return;
-          document.getElementById('modal-code').textContent = data.code;
-          document.getElementById('modal-title').textContent = data.title;
-          document.getElementById('modal-stack').textContent = data.stack;
-          document.getElementById('modal-desc').textContent = data.desc;
-          document.getElementById('modal-metrics').innerHTML = data.metrics.map(function (m) {
-            return '<div class="modal-metric-box"><div class="spec-label">' + m.label + '</div><div class="spec-val" style="font-size: 22px;">' + m.val + '</div></div>';
-          }).join('');
-          modal.classList.add('open');
-        });
-      });
-      if (closeBtn) closeBtn.addEventListener('click', closeModal);
-      if (modalLink) modalLink.addEventListener('click', closeModal);
-      if (modal) modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
-      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeModal(); });
-    </script>
-    <script is:inline>
+    <script is:inline define:vars={{ PROJECTS_DATA, uiScript }}>
       (function () {
-        var root = document.documentElement;
-        var btn = document.getElementById('toggle-ink');
-        if (btn) {
-          btn.addEventListener('click', function () {
-            var inv = root.getAttribute('data-theme') === 'inverted';
-            if (inv) { root.removeAttribute('data-theme'); btn.textContent = '◐ TINTA INVERTIDA'; }
-            else { root.setAttribute('data-theme', 'inverted'); btn.textContent = '◑ PÁGINA PADRÃO'; }
+        // 1. Modo Tinta Invertida com persistência localStorage
+        var htmlEl = document.documentElement;
+        var inkToggleBtn = document.getElementById('ink-toggle-btn');
+        var inkLabel = document.getElementById('ink-label');
+
+        function paintInkUI() {
+          var isInverted = htmlEl.getAttribute('data-ink-mode') === 'inverted';
+          if (inkLabel) inkLabel.textContent = isInverted ? uiScript.inkInverted : uiScript.inkNormal;
+          if (inkToggleBtn) inkToggleBtn.setAttribute('aria-pressed', isInverted ? 'true' : 'false');
+        }
+
+        paintInkUI();
+
+        if (inkToggleBtn) {
+          inkToggleBtn.addEventListener('click', function () {
+            var isInverted = htmlEl.getAttribute('data-ink-mode') === 'inverted';
+            if (isInverted) {
+              htmlEl.removeAttribute('data-ink-mode');
+              try { localStorage.removeItem('manga-ink-mode'); } catch (e) {}
+            } else {
+              htmlEl.setAttribute('data-ink-mode', 'inverted');
+              try { localStorage.setItem('manga-ink-mode', 'inverted'); } catch (e) {}
+            }
+            paintInkUI();
           });
         }
-        var links = document.querySelectorAll('.nav-link');
-        var sections = document.querySelectorAll('.chapter-section');
-        if ('IntersectionObserver' in window && sections.length) {
-          var io = new IntersectionObserver(function (entries) {
-            entries.forEach(function (e) {
-              if (e.isIntersecting) {
-                var id = e.target.getAttribute('id');
-                links.forEach(function (l) { l.classList.toggle('active', l.getAttribute('data-chapter') === id); });
-              }
-            });
-          }, { threshold: 0.35 });
-          sections.forEach(function (s) { io.observe(s); });
+
+        // 2. Modal de Inspeção de Projeto
+        var modal = document.getElementById('project-modal');
+        var modalTag = document.getElementById('modal-tag');
+        var modalTitle = document.getElementById('modal-title');
+        var modalSummary = document.getElementById('modal-summary');
+        var modalArch = document.getElementById('modal-arch');
+        var modalImpact = document.getElementById('modal-impact');
+        var modalStack = document.getElementById('modal-stack');
+        var modalLink = document.getElementById('modal-link');
+        var closeModalBtn = document.getElementById('close-modal-btn');
+        var closeModalFooterBtn = document.getElementById('close-modal-footer-btn');
+
+        function openProjectModal(key) {
+          var data = PROJECTS_DATA[key];
+          if (!data || !modal) return;
+
+          modalTag.textContent = data.tag;
+          modalTitle.textContent = data.title;
+          modalSummary.textContent = data.summary;
+          modalArch.textContent = data.arch;
+          modalImpact.textContent = data.impact;
+          modalLink.textContent = data.linkText;
+          modalLink.setAttribute('href', data.linkHref);
+
+          modalStack.innerHTML = '';
+          data.stack.forEach(function (tech) {
+            var span = document.createElement('span');
+            span.className = 'border-2 border-[var(--ink)] px-2.5 py-1';
+            span.textContent = tech;
+            modalStack.appendChild(span);
+          });
+
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+          document.body.style.overflow = 'hidden';
+        }
+
+        function closeProjectModal() {
+          if (!modal) return;
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+          document.body.style.overflow = '';
+        }
+
+        document.querySelectorAll('[data-project]').forEach(function (card) {
+          card.addEventListener('click', function () {
+            openProjectModal(card.getAttribute('data-project'));
+          });
+        });
+
+        if (closeModalBtn) closeModalBtn.addEventListener('click', closeProjectModal);
+        if (closeModalFooterBtn) closeModalFooterBtn.addEventListener('click', closeProjectModal);
+        if (modalLink) modalLink.addEventListener('click', closeProjectModal);
+        if (modal) {
+          modal.addEventListener('click', function (e) {
+            if (e.target === modal) closeProjectModal();
+          });
+        }
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && modal && !modal.classList.contains('hidden')) {
+            closeProjectModal();
+          }
+        });
+
+        // 3. Barra de Progresso de Leitura & Capítulo Ativo
+        var progressBar = document.getElementById('reading-progress');
+        var sections = ['capa', 'projetos', 'arsenal', 'contato'];
+        var navLinks = document.querySelectorAll('[data-nav]');
+
+        function onScroll() {
+          var scrollTop = window.scrollY;
+          var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+          var pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+          if (progressBar) progressBar.style.width = pct + '%';
+
+          var currentSection = 'capa';
+          for (var i = 0; i < sections.length; i++) {
+            var el = document.getElementById(sections[i]);
+            if (el && el.getBoundingClientRect().top <= 180) {
+              currentSection = sections[i];
+            }
+          }
+
+          navLinks.forEach(function (link) {
+            link.classList.toggle('active', link.getAttribute('data-nav') === currentSection);
+          });
+        }
+
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+
+        // 4. Copiar E-mail (Clipboard API + fallback execCommand)
+        var copyEmailBtn = document.getElementById('copy-email-btn');
+        var copyBadge = document.getElementById('copy-badge');
+        var emailAddress = '1caua.rocha@gmail.com';
+
+        function markCopied() {
+          if (!copyBadge) return;
+          copyBadge.textContent = uiScript.copiedBadge;
+          setTimeout(function () {
+            copyBadge.textContent = uiScript.copyBadge;
+          }, 2000);
+        }
+
+        function fallbackCopy(text) {
+          var tempInput = document.createElement('input');
+          tempInput.value = text;
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          try {
+            var execFn = document['exec' + 'Command'];
+            if (typeof execFn === 'function') execFn.call(document, 'copy');
+            markCopied();
+          } catch (err) {
+            if (copyBadge) copyBadge.textContent = '[1CAUA.ROCHA@GMAIL.COM]';
+          }
+          document.body.removeChild(tempInput);
+        }
+
+        if (copyEmailBtn && copyBadge) {
+          copyEmailBtn.addEventListener('click', function () {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(emailAddress).then(markCopied).catch(function () {
+                fallbackCopy(emailAddress);
+              });
+            } else {
+              fallbackCopy(emailAddress);
+            }
+          });
+        }
+
+        // 5. Formulário de Contato (mailto + feedback onomatopeia + fallback clicável)
+        var contactForm = document.getElementById('contact-form');
+        var formFeedback = document.getElementById('form-feedback');
+        var mailtoFallback = document.getElementById('form-mailto-fallback');
+
+        if (contactForm && formFeedback) {
+          contactForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var nameEl = document.getElementById('sender-name');
+            var emailEl = document.getElementById('sender-email');
+            var subjectEl = document.getElementById('sender-subject');
+            var messageEl = document.getElementById('sender-message');
+
+            var nameVal = nameEl ? nameEl.value.trim() : '';
+            var emailVal = emailEl ? emailEl.value.trim() : '';
+            var scopeLabel = subjectEl && subjectEl.options[subjectEl.selectedIndex]
+              ? subjectEl.options[subjectEl.selectedIndex].text
+              : '';
+            var msgVal = messageEl ? messageEl.value.trim() : '';
+
+            var p = uiScript.mailtoPrefix;
+            var mailSubject = p.subjectPrefix + ' ' + scopeLabel + ' — ' + nameVal;
+            var mailBody =
+              p.name + ': ' + nameVal + '\n' +
+              p.email + ': ' + emailVal + '\n' +
+              p.scope + ': ' + scopeLabel + '\n\n' +
+              p.briefing + ':\n' + msgVal;
+
+            var mailtoUrl =
+              'mailto:' + emailAddress +
+              '?subject=' + encodeURIComponent(mailSubject) +
+              '&body=' + encodeURIComponent(mailBody);
+
+            if (mailtoFallback) mailtoFallback.setAttribute('href', mailtoUrl);
+            formFeedback.classList.remove('hidden');
+            window.location.href = mailtoUrl;
+          });
         }
       })();
     </script>

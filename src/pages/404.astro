@@ -1,0 +1,181 @@
+---
+import MangaEditorialArt from '../components/MangaEditorialArt.astro';
+import '../styles/manga.css';
+
+const inkLabels = {
+  normal: 'TINTA INVERTIDA',
+  inverted: 'MODO PAPEL',
+};
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>404 — Página não encontrada | Page not found — Cauã Rocha</title>
+    <meta name="description" content="Página não encontrada. Page not found." />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#FFFFFF" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;0,900;1,900&family=Geist+Mono:wght@400;600;700&family=Geist:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script is:inline>
+      try { if (localStorage.getItem('manga-ink-mode') === 'inverted') document.documentElement.setAttribute('data-ink-mode', 'inverted'); } catch {}
+    </script>
+  </head>
+  <body>
+    <div class="w-full overflow-x-hidden min-h-screen flex flex-col">
+      <header class="sticky top-0 z-40 w-full border-b-[3px] border-[var(--ink)] bg-[var(--paper)]">
+        <div class="max-w-7xl mx-auto md:px-6 lg:px-8 flex flex-wrap md:flex-nowrap items-center justify-between md:h-16">
+          <div class="w-full md:w-auto px-4 md:px-0 h-14 md:h-auto flex items-center justify-between gap-2 md:contents">
+            <a href="/" class="flex items-center gap-2 sm:gap-3 group shrink-0 md:order-1">
+              <span class="bg-[var(--ink)] text-[var(--paper)] font-display font-black text-xl px-2.5 py-1 tracking-wider">
+                CR//01
+              </span>
+              <span class="font-display font-black text-2xl tracking-tight hidden lg:inline">
+                CAUÃ ROCHA
+              </span>
+            </a>
+
+            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0 md:order-3">
+              <a
+                href="/"
+                hreflang="pt-BR"
+                title="Ver em português"
+                aria-label="Ver o site em português"
+                class="lang-toggle text-[11px] sm:text-xs"
+              >
+                ⇄ PT
+              </a>
+              <a
+                href="/en/"
+                hreflang="en"
+                title="View in English"
+                aria-label="View the site in English"
+                class="lang-toggle text-[11px] sm:text-xs"
+              >
+                ⇄ EN
+              </a>
+              <button
+                id="ink-toggle-btn"
+                type="button"
+                aria-label="Alternar Modo Tinta Invertida / Toggle Inverted Ink Mode"
+                aria-pressed="false"
+                class="border-[2.5px] border-[var(--ink)] px-2 sm:px-2.5 py-1.5 font-mono-tech text-[11px] sm:text-xs font-bold uppercase flex items-center gap-1.5 hover:bg-[var(--ink)] hover:text-[var(--paper)] transition-none cursor-pointer whitespace-nowrap"
+              >
+                <span id="ink-icon" class="inline-block w-3 h-3 border-2 border-current bg-current shrink-0"></span>
+                <span id="ink-label" class="hidden sm:inline">{inkLabels.normal}</span>
+              </button>
+            </div>
+          </div>
+
+          <nav
+            aria-label="Navegação / Navigation"
+            class="w-full md:w-auto border-t-2 border-[var(--ink)] md:border-t-0 px-4 md:px-0 py-1.5 md:py-0 overflow-x-auto whitespace-nowrap flex items-center gap-1 lg:gap-2 font-mono-tech text-[11px] sm:text-xs font-bold md:order-2"
+          >
+            <a href="/" class="nav-chapter-link">PT // CAPA</a>
+            <a href="/en/" class="nav-chapter-link">EN // COVER</a>
+          </nav>
+        </div>
+      </header>
+
+      <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 flex-1 flex flex-col justify-center">
+        <section>
+          <div class="manga-meta-bar">
+            <span>ERRO // ERROR — ROTA INATIVA</span>
+            <span>PÁG. 404</span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-stretch">
+            <div class="lg:col-span-8 manga-panel p-6 sm:p-10 flex flex-col justify-between overflow-visible">
+              <div
+                class="manga-sfx text-5xl sm:text-7xl absolute -top-6 right-3 sm:-right-5 -rotate-3"
+                aria-hidden="true"
+              >
+                404!!
+              </div>
+
+              <div>
+                <div class="inline-block border-2 border-[var(--ink)] px-3 py-1 font-mono-tech text-xs font-bold mb-6">
+                  404 // PÁGINA NÃO ENCONTRADA — PAGE NOT FOUND
+                </div>
+
+                <h1 class="font-display font-black text-7xl sm:text-9xl tracking-tight mb-6">
+                  404
+                </h1>
+
+                <p class="text-base sm:text-lg leading-relaxed max-w-2xl mb-4">
+                  Esta página não está ativa. Retorne à capa do portfólio em português ou em inglês.
+                </p>
+                <p class="text-base sm:text-lg leading-relaxed max-w-2xl mb-8">
+                  This page is not active. Return to the portfolio cover in Portuguese or English.
+                </p>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-4 pt-4 border-t-[3px] border-[var(--ink)]">
+                <a href="/" class="manga-btn-solid text-xl sm:text-2xl">
+                  VOLTAR AO PORTFÓLIO (PT) <span>↗</span>
+                </a>
+                <a href="/en/" class="manga-btn text-xl sm:text-2xl">
+                  BACK TO PORTFOLIO (EN) <span>↗</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="lg:col-span-4 flex flex-col gap-5 sm:gap-6">
+              <div class="manga-panel-solid p-5 flex-1 flex flex-col justify-between min-h-[280px] overflow-hidden">
+                <div class="flex justify-between items-center font-mono-tech text-xs font-bold border-b-2 border-[var(--paper)] pb-2">
+                  <span>STATUS // 404</span>
+                  <span>[OFFLINE]</span>
+                </div>
+
+                <div class="my-4 flex items-center justify-center">
+                  <MangaEditorialArt ariaLabel="Ilustração editorial em alto contraste estilo mangá" />
+                </div>
+
+                <div class="font-mono-tech text-xs flex justify-between items-end pt-2 border-t-2 border-[var(--paper)]">
+                  <span>CAUAROCHA.DEV</span>
+                  <span class="font-bold">BR // MG</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script is:inline>
+      (function () {
+        var htmlEl = document.documentElement;
+        var inkToggleBtn = document.getElementById('ink-toggle-btn');
+        var inkLabel = document.getElementById('ink-label');
+
+        function paintInkUI() {
+          var isInverted = htmlEl.getAttribute('data-ink-mode') === 'inverted';
+          if (inkLabel) inkLabel.textContent = isInverted ? 'MODO PAPEL' : 'TINTA INVERTIDA';
+          if (inkToggleBtn) inkToggleBtn.setAttribute('aria-pressed', isInverted ? 'true' : 'false');
+        }
+
+        paintInkUI();
+
+        if (inkToggleBtn) {
+          inkToggleBtn.addEventListener('click', function () {
+            var isInverted = htmlEl.getAttribute('data-ink-mode') === 'inverted';
+            if (isInverted) {
+              htmlEl.removeAttribute('data-ink-mode');
+              try { localStorage.removeItem('manga-ink-mode'); } catch (e) {}
+            } else {
+              htmlEl.setAttribute('data-ink-mode', 'inverted');
+              try { localStorage.setItem('manga-ink-mode', 'inverted'); } catch (e) {}
+            }
+            paintInkUI();
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

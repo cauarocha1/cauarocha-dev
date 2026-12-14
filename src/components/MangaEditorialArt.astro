@@ -1,0 +1,25 @@
+---
+interface Props {
+  ariaLabel?: string;
+}
+
+const { ariaLabel = 'Ilustração editorial em alto contraste estilo mangá' } = Astro.props;
+---
+<svg viewBox="0 0 320 220" class="w-full h-auto max-h-52" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label={ariaLabel}>
+  <!-- Fundo preto sólido já fornecido pelo painel -->
+  <!-- Feixe diagonal branco puro (Corte seco) -->
+  <polygon points="0,185 320,30 320,78 0,215" fill="var(--paper)" />
+  <!-- Silhueta geométrica de capa/gola alta estilo editorial -->
+  <path d="M95 220 L115 110 L145 95 L160 125 L175 95 L205 110 L225 220 Z" fill="var(--ink)" stroke="var(--paper)" stroke-width="4" />
+  <!-- Rosto / Olho estilizado de alto contraste -->
+  <polygon points="132,52 188,52 180,96 140,96" fill="var(--paper)" />
+  <!-- Cabelo pontiagudo em nanquim -->
+  <polygon points="122,55 142,20 156,46 172,14 184,46 202,28 192,62" fill="var(--paper)" />
+  <!-- Olho esquerdo com cílios marcados e cicatriz vertical -->
+  <polygon points="142,66 156,64 154,73 143,72" fill="var(--ink)" />
+  <line x1="149" y1="54" x2="149" y2="92" stroke="var(--ink)" stroke-width="3" />
+  <!-- Olho direito -->
+  <polygon points="166,64 180,66 178,72 167,73" fill="var(--ink)" />
+  <!-- Linhas de enquadramento técnico -->
+  <rect x="8" y="8" width="304" height="204" stroke="var(--paper)" stroke-width="2" stroke-dasharray="12 6" />
+</svg>
