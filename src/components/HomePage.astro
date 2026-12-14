@@ -1,65 +1,459 @@
 ---
-import { getCollection } from 'astro:content';
 import type { Locale } from '../lib/i18n';
-import { localePath, ui } from '../lib/i18n';
-import BaseLayout from '../layouts/BaseLayout.astro';
-import ProjectCard from './ProjectCard.astro';
-import Icon from './Icon.astro';
+import CauaMascot from './CauaMascot.astro';
+import '../styles/manga.css';
 
-const { locale } = Astro.props as { locale: Locale };
-const t = ui[locale];
-const projects = (await getCollection('projects', ({ data }) => data.locale === locale && data.featured)).sort((a, b) => a.data.order - b.data.order);
+interface Props { locale?: Locale }
+const { locale = 'pt' } = Astro.props as Props;
+void locale;
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const ptURL = new URL('/', Astro.site);
+const enURL = new URL('/en/', Astro.site);
+const title = locale === 'pt' ? 'Portfólio — Cauã Rocha | Edição Mangá' : 'Portfolio — Cauã Rocha | Manga Edition';
+const description = locale === 'pt'
+  ? 'Portfólio de Cauã Rocha: engenharia de software, automação, agentes de IA e projetos em edição mangá monocromática.'
+  : 'Portfolio of Cauã Rocha: software engineering, automation, AI agents, and projects in a monochrome manga edition.';
 ---
-<BaseLayout {locale} alternatePath="">
-  <section class="hero shell">
-    <div class="hero-kicker reveal"><span class="status-dot"></span>{t.hero.eyebrow}</div>
-    <h1 class="reveal"><span>{t.hero.titleA}</span><strong>{t.hero.titleB}</strong></h1>
-    <div class="hero-bottom reveal">
-      <p>{t.hero.text}</p>
-      <div class="hero-actions">
-        <a class="button button-dark magnetic" href="#work">{t.hero.primary}<Icon name="arrow" /></a>
-        <a class="text-link" href="https://github.com/cauarocha1" target="_blank" rel="noreferrer">{t.hero.secondary}<Icon name="external" size={16} /></a>
+<!doctype html>
+<html lang={locale === 'pt' ? 'pt-BR' : 'en'}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#FFFFFF" />
+    <link rel="canonical" href={canonicalURL} />
+    <link rel="alternate" hreflang="pt-BR" href={ptURL} />
+    <link rel="alternate" hreflang="en" href={enURL} />
+    <link rel="alternate" hreflang="x-default" href={ptURL} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:site_name" content="Cauã Rocha" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;0,900;1,800&family=Geist+Mono:wght@400;600;700&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+  <body>
+  <header class="manga-nav">
+    <div class="nav-brand">
+      <span>VOL. 01</span>
+      <span>// CAUÃ ROCHA</span>
+    </div>
+    <nav class="nav-chapters" aria-label="Capítulos do Portfólio">
+      <a href="#cap-01" class="nav-link active" data-chapter="cap-01">01 // INÍCIO</a>
+      <a href="#cap-02" class="nav-link" data-chapter="cap-02">02 // PROJETOS</a>
+      <a href="#cap-03" class="nav-link" data-chapter="cap-03">03 // ARSENAL</a>
+      <a href="#cap-04" class="nav-link" data-chapter="cap-04">04 // CONTATO</a>
+      <button id="toggle-ink" class="ink-toggle" type="button" title="Alternar Tinta Invertida">
+        ◐ TINTA INVERTIDA
+      </button>
+    </nav>
+  </header>
+
+    <main class="manga-page">
+    <!-- CHAPTER 01: HERO SECTION -->
+    <section id="cap-01" class="chapter-section">
+      <div class="hero-grid">
+        <!-- LEFT MAIN PANEL -->
+        <div class="panel hero-main-panel">
+          <div>
+            <div class="page-meta-bar">
+              <span>CAP. 01 — ENGENHARIA &amp; AUTOMAÇÃO</span>
+              <span>PÁG. 01</span>
+            </div>
+
+            <div class="hero-kicker">[SISTEMAS DE INFORMAÇÃO // UFLA]</div>
+
+            <h1 class="hero-title">
+              CAUÃ<br>
+              <span class="invert-word">ROCHA</span>
+            </h1>
+
+            <p class="hero-desc">
+              Desenvolvedor de Software, Automação e Agentes de IA. Construo sistemas diretos ao ponto — de pipelines ETL e bots integrados a aplicações web de alto contraste.
+            </p>
+          </div>
+
+          <div class="hero-actions">
+            <a href="#cap-02" class="btn-manga">EXPLORAR ARQUIVOS ↘</a>
+            <a href="#cap-04" class="btn-manga btn-manga-secondary">INICIAR CONTATO ↗</a>
+          </div>
+        </div>
+
+        <!-- RIGHT SIDE PANELS -->
+        <div class="hero-side-stack">
+          <div class="panel panel-solid hero-visual-panel">
+            <div class="page-meta-bar">
+              <span>STATUS // OPERACIONAL</span>
+              <span>[ONLINE]</span>
+            </div>
+
+            <!-- HIGH-CONTRAST MANGA VECTOR MASCOT (NO EXTERNAL ASSETS) -->
+            <div class="manga-silhouette-art" aria-hidden="true">
+              <CauaMascot />
+            </div>
+
+            <div class="page-meta-bar" style="margin-bottom:0; border-bottom:none; border-top:2px solid currentColor; padding-top:8px;">
+              <span>FOCO: BACK-END • IA • WEB</span>
+              <span>BR // MG</span>
+            </div>
+
+            <div class="sfx hero-sfx-dum">DUM!!</div>
+          </div>
+
+          <div class="panel hero-specs-panel">
+            <div class="spec-item">
+              <div class="spec-label">EFICIÊNCIA ETL</div>
+              <div class="spec-val">-60% TEMPO</div>
+            </div>
+            <div class="spec-item">
+              <div class="spec-label">STACK CORE</div>
+              <div class="spec-val">PYTHON / TS</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WIDESCREEN CINEMATIC CUT -->
+    <div class="widescreen-cut">
+      <div class="widescreen-quote">“CÓDIGO LIMPO. CONTRASTE MÁXIMO. ZERO BOILERPLATE.”</div>
+      <div class="widescreen-tag">ARC 02 // ARQUIVOS DE MISSÃO</div>
+    </div>
+
+    <!-- CHAPTER 02: PROJECTS BENTO GRID -->
+    <section id="cap-02" class="chapter-section">
+      <div class="section-header-strip">
+        <div>
+          <span class="chapter-badge">CAPÍTULO 02</span>
+          <h2 class="section-title">PROJETOS EM DESTAQUE</h2>
+        </div>
+        <div style="font-family: var(--font-mono); font-size: 12px; font-weight: 700;">
+          [CLIQUE NO QUADRO PARA ABRIR O DOSSIÊ]
+        </div>
+      </div>
+
+      <div class="projects-bento">
+        <!-- PROJECT 01: FEATURED (7 COLS, SOLID BLACK) -->
+        <article class="project-card featured" data-project="marisa">
+          <div class="sfx sfx-outline" style="top: -18px; right: 18px; font-size: 32px; transform: rotate(3deg);">ZAP!!</div>
+          <div class="project-art-box">
+            <svg width="260" height="120" viewBox="0 0 260 120" fill="none">
+              <rect x="20" y="20" width="220" height="80" stroke="currentColor" stroke-width="3"/>
+              <line x1="20" y1="44" x2="240" y2="44" stroke="currentColor" stroke-width="3"/>
+              <circle cx="34" cy="32" r="4" fill="currentColor"/>
+              <circle cx="48" cy="32" r="4" fill="currentColor"/>
+              <text x="34" y="76" fill="currentColor" font-family="monospace" font-weight="bold" font-size="16">&gt; MARISA_AI // CALDAV_SYNC</text>
+            </svg>
+          </div>
+          <div class="project-body">
+            <div>
+              <div class="project-stack">[PYTHON • GEMINI API • SUPABASE • ICLOUD CALDAV]</div>
+              <h3 class="project-name" style="margin-top: 8px;">MARISA ASSISTANT</h3>
+              <p class="project-summary" style="margin-top: 10px;">
+                Assistente pessoal via Telegram com webhooks no Render, banco Supabase e sincronização bidirecional com calendário Apple iCloud para gestão de provas e finanças.
+              </p>
+            </div>
+            <div class="project-footer">
+              <span>ARQUIVO #001</span>
+              <span class="action-pill">INSPECIONAR ↗</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- PROJECT 02: SECONDARY (5 COLS) -->
+        <article class="project-card secondary" data-project="consolidador">
+          <div class="project-art-box">
+            <svg width="220" height="120" viewBox="0 0 220 120" fill="none">
+              <rect x="20" y="70" width="28" height="30" fill="currentColor"/>
+              <rect x="62" y="50" width="28" height="50" fill="currentColor"/>
+              <rect x="104" y="30" width="28" height="70" fill="currentColor"/>
+              <rect x="146" y="15" width="28" height="85" stroke="currentColor" stroke-width="3"/>
+              <polyline points="20,60 76,42 118,24 160,12" stroke="currentColor" stroke-width="3"/>
+            </svg>
+          </div>
+          <div class="project-body">
+            <div>
+              <div class="project-stack">[PYTHON • PANDAS • NUMPY • SAP ERP]</div>
+              <h3 class="project-name" style="margin-top: 8px;">CONSOLIDADOR LOGÍSTICO</h3>
+              <p class="project-summary" style="margin-top: 10px;">
+                Motor de consolidação de planilhas e dados operacionais desenvolvido para logística e e-commerce, cortando 60% do tempo manual.
+              </p>
+            </div>
+            <div class="project-footer">
+              <span>ARQUIVO #002</span>
+              <span class="action-pill">INSPECIONAR ↗</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- PROJECT 03: HALF (6 COLS) -->
+        <article class="project-card half" data-project="fabrica">
+          <div class="sfx" style="bottom: -16px; left: 20px; font-size: 28px; transform: rotate(-3deg);">SHING!</div>
+          <div class="project-art-box">
+            <svg width="240" height="120" viewBox="0 0 240 120" fill="none">
+              <polygon points="50,60 95,30 95,48 160,48 160,72 95,72 95,90" fill="currentColor"/>
+              <rect x="172" y="36" width="24" height="48" stroke="currentColor" stroke-width="3"/>
+            </svg>
+          </div>
+          <div class="project-body">
+            <div>
+              <div class="project-stack">[GAME DEV • 2D PIXEL ART • ENGINE CUSTOM]</div>
+              <h3 class="project-name" style="margin-top: 8px;">A FÁBRICA DE SETAS</h3>
+              <p class="project-summary" style="margin-top: 10px;">
+                Jogo 2D de puzzle industrial com estética pixel-art inspirada em GBA, sprites autorais, sistema de esteiras e lógica de direcionamento.
+              </p>
+            </div>
+            <div class="project-footer">
+              <span>ARQUIVO #003</span>
+              <span class="action-pill">INSPECIONAR ↗</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- PROJECT 04: HALF (6 COLS) -->
+        <article class="project-card half" data-project="rds">
+          <div class="project-art-box">
+            <svg width="240" height="120" viewBox="0 0 240 120" fill="none">
+              <rect x="30" y="25" width="75" height="70" stroke="currentColor" stroke-width="3"/>
+              <rect x="135" y="25" width="75" height="70" fill="currentColor"/>
+              <line x1="105" y1="60" x2="135" y2="60" stroke="currentColor" stroke-width="4"/>
+            </svg>
+          </div>
+          <div class="project-body">
+            <div>
+              <div class="project-stack">[REACT • TYPESCRIPT • FASTMCP • WEB]</div>
+              <h3 class="project-name" style="margin-top: 8px;">RDS DIGITAL SOLUTIONS</h3>
+              <p class="project-summary" style="margin-top: 10px;">
+                Iniciativa de engenharia web, landing pages de alta conversão e servidores MCP personalizados para raspagem e análise de dados.
+              </p>
+            </div>
+            <div class="project-footer">
+              <span>ARQUIVO #004</span>
+              <span class="action-pill">INSPECIONAR ↗</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+
+    <!-- CHAPTER 03: ARSENAL & TRAJETÓRIA -->
+    <section id="cap-03" class="chapter-section">
+      <div class="section-header-strip">
+        <div>
+          <span class="chapter-badge">CAPÍTULO 03</span>
+          <h2 class="section-title">ARSENAL &amp; TRAJETÓRIA</h2>
+        </div>
+        <div style="font-family: var(--font-mono); font-size: 12px; font-weight: 700;">
+          [ESPECIFICAÇÕES TÉCNICAS]
+        </div>
+      </div>
+
+      <div class="arsenal-grid">
+        <!-- STACK PANEL -->
+        <div class="panel">
+          <div class="page-meta-bar">
+            <span>INVENTÁRIO TÉCNICO</span>
+            <span>PÁG. 03</span>
+          </div>
+
+          <div class="stack-list">
+            <div class="stack-row">
+              <span class="stack-cat">BACK-END &amp; IA</span>
+              <span class="stack-items">Python • FastMCP • Playwright • Gemini API • C++ • Java</span>
+            </div>
+            <div class="stack-row">
+              <span class="stack-cat">FRONT-END</span>
+              <span class="stack-items">TypeScript • React • JavaScript • HTML5 • CSS3</span>
+            </div>
+            <div class="stack-row">
+              <span class="stack-cat">DADOS &amp; ERP</span>
+              <span class="stack-items">PostgreSQL • SQL • Supabase • Pandas • Power BI • SAP</span>
+            </div>
+            <div class="stack-row">
+              <span class="stack-cat">INFRA &amp; LINUX</span>
+              <span class="stack-items">Fedora • Arch Linux • Git/GitHub • Webhooks • Redes</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- TIMELINE PANEL -->
+        <div class="panel">
+          <div class="page-meta-bar">
+            <span>HISTÓRICO DE CAMPO</span>
+            <span>PÁG. 04</span>
+          </div>
+
+          <div class="timeline-panels">
+            <div class="timeline-cut">
+              <span class="timeline-year">2026 — ATUAL</span>
+              <h3 class="timeline-role">BACHARELADO EM SISTEMAS DE INFORMAÇÃO</h3>
+              <p class="timeline-org">Universidade Federal de Lavras (UFLA) • Membro e Coordenador Interno no NEURON (Robótica Interativa).</p>
+            </div>
+
+            <div class="timeline-cut">
+              <span class="timeline-year">2024 — 2026</span>
+              <h3 class="timeline-role">OPERAÇÕES LOGÍSTICAS &amp; AUTOMAÇÃO</h3>
+              <p class="timeline-org">EssilorLuxottica • Automação de fluxos operacionais com Python, Excel e SAP ERP.</p>
+            </div>
+
+            <div class="timeline-cut">
+              <span class="timeline-year">2023 — 2025</span>
+              <h3 class="timeline-role">TÉCNICO EM DESENVOLVIMENTO DE SISTEMAS</h3>
+              <p class="timeline-org">Etec de Hortolândia • Medalhista OBS (Prata) e Canguru de Matemática.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 04: FINAL CTA -->
+    <section id="cap-04" class="chapter-section">
+      <div class="panel panel-solid cta-panel">
+        <div class="page-meta-bar" style="width: 100%;">
+          <span>CAP. 04 — PRÓXIMO ARCO</span>
+          <span>TRANSMISSÃO DIRETA</span>
+        </div>
+
+        <h2 class="cta-title">VAMOS CONSTRUIR SEU PRÓXIMO SISTEMA.</h2>
+
+        <p style="max-width: 580px; font-size: 17px; opacity: 0.92;">
+          Disponível para projetos de desenvolvimento web, automação de processos, agentes de IA e integrações sob medida.
+        </p>
+
+        <div class="cta-links">
+          <a href="mailto:1caua.rocha@gmail.com" class="btn-manga">ENVIAR E-MAIL ↗</a>
+          <a href="https://github.com/cauarocha1" target="_blank" rel="noopener" class="btn-manga">GITHUB ↗</a>          <a href="https://linkedin.com/in/rochacaua/" target="_blank" rel="noopener" class="btn-manga">LINKEDIN ↗</a>
+          <a href="/services/" class="btn-manga">RDS SERVIÇOS ↗</a>
+        </div>
+
+        <div class="continua-badge">CONTINUA...</div>
+      </div>
+    </section>
+    </main>
+
+  <div id="project-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-panel">
+      <button id="close-modal" class="modal-close" type="button">[X] FECHAR</button>
+      <div class="page-meta-bar" style="padding-right: 110px;">
+        <span id="modal-code">ARQUIVO #001</span>
+        <span>DOSSIÊ TÉCNICO</span>
+      </div>
+      <h3 id="modal-title" class="section-title" style="font-size: 46px; margin-top: 8px;">TÍTULO DO PROJETO</h3>
+      <p id="modal-stack" class="project-stack" style="margin-top: 8px;">[STACK]</p>
+      <p id="modal-desc" style="margin-top: 16px; font-size: 16px; line-height: 1.6;"></p>
+
+      <div class="modal-metrics" id="modal-metrics"></div>
+
+      <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 20px;">
+        <a id="modal-link" href="#cap-04" class="btn-manga" style="font-size: 18px; padding: 10px 20px;">SOLICITAR DEMONSTRAÇÃO ↗</a>
       </div>
     </div>
-    <div class="hero-stamp" aria-hidden="true"><span>CR</span><small>25°33' S<br />49°16' W</small></div>
-  </section>
+  </div>
 
-  <section class="work-section shell" id="work">
-    <header class="section-heading reveal">
-      <div><span class="section-number">01</span><h2>{t.selected}</h2></div>
-      <p>{t.selectedText}</p>
-    </header>
-    <div class="project-grid">{projects.map((project, index) => <ProjectCard {project} {locale} {index} />)}</div>
-    <a class="all-work-link reveal" href={localePath(locale, 'projects')}><span>{t.allProjects}</span><Icon name="arrow" /></a>
-  </section>
+    <script is:inline>
+    const projectData = {
+      marisa: {
+        code: 'ARQUIVO #001 // AUTOMAÇÃO & IA',
+        title: 'MARISA ASSISTANT',
+        stack: '[PYTHON • GEMINI API • SUPABASE • RENDER • ICLOUD CALDAV]',
+        desc: 'Bot assistente pessoal arquitetado para interpretar comandos em linguagem natural via Telegram, registrar lançamentos financeiros mensais no Supabase e sincronizar automaticamente datas de provas universitárias no calendário Apple iCloud via protocolo CalDAV.',
+        metrics: [
+          { label: 'INTEGRAÇÃO', val: 'CALDAV + BOT' },
+          { label: 'PERSISTÊNCIA', val: 'SUPABASE SQL' },
+          { label: 'LATÊNCIA', val: 'WEBHOOK REALTIME' }
+        ]
+      },
+      consolidador: {
+        code: 'ARQUIVO #002 // PIPELINE ETL',
+        title: 'CONSOLIDADOR LOGÍSTICO',
+        stack: '[PYTHON • PANDAS • NUMPY • SAP ERP]',
+        desc: 'Script de automação e saneamento de dados criado para unificar relatórios extraídos do SAP ERP e planilhas de controle logístico, eliminando retrabalho manual de conferência e padronizando indicadores operacionais.',
+        metrics: [
+          { label: 'GANHO OPERACIONAL', val: '-60% TEMPO' },
+          { label: 'PROCESSAMENTO', val: 'BATCH PANDAS' },
+          { label: 'CONFIABILIDADE', val: 'ZERO ERRO MANUAL' }
+        ]
+      },
+      fabrica: {
+        code: 'ARQUIVO #003 // GAME DESIGN 2D',
+        title: 'A FÁBRICA DE SETAS',
+        stack: '[2D PIXEL ART • ENGINE CUSTOM • LEVEL DESIGN]',
+        desc: 'Jogo de quebra-cabeça 2D ambientado em uma linha de montagem industrial. Conta com sprites customizados em pixel art, paletas inspiradas no Game Boy Advance e mecânicas progressivas de redirecionamento de fluxo.',
+        metrics: [
+          { label: 'ESTÉTICA', val: 'GBA PIXEL ART' },
+          { label: 'GÊNERO', val: 'FACTORY PUZZLE' },
+          { label: 'ASSETS', val: '100% AUTORAIS' }
+        ]
+      },
+      rds: {
+        code: 'ARQUIVO #004 // ENGENHARIA WEB & MCP',
+        title: 'RDS DIGITAL SOLUTIONS',
+        stack: '[REACT • TYPESCRIPT • FASTMCP • PLAYWRIGHT]',
+        desc: 'Frente de desenvolvimento de soluções digitais sob medida: criação de landing pages de alta performance, fluxos Kanban automatizados e servidores Model Context Protocol (MCP) em Python para coleta e análise inteligente de dados.',
+        metrics: [
+          { label: 'DOMÍNIO', val: 'CAUA.DEV/SERVICES' },
+          { label: 'PROTOCOLO', val: 'FASTMCP SERVER' },
+          { label: 'ENTREGA', val: 'END-TO-END' }
+        ]
+      }
+    };
 
-  <section class="about-section shell" id="about">
-    <header class="section-heading reveal"><div><span class="section-number">02</span><h2>{t.about}</h2></div></header>
-    <div class="about-grid">
-      <h3 class="reveal">{t.aboutTitle}</h3>
-      <div class="about-copy reveal">
-        <p>{t.aboutText}</p>
-        <ul>{t.disciplines.map((item, index) => <li><span>0{index + 1}</span>{item}</li>)}</ul>
-      </div>
-    </div>
-  </section>
-
-  <section class="rds-section shell reveal">
-    <div class="rds-card">
-      <div class="rds-monogram" aria-hidden="true">R<span>D</span>S</div>
-      <div class="rds-copy">
-        <span class="eyebrow">{t.rdsLabel}</span>
-        <h2>{t.rdsTitle}</h2>
-        <p>{t.rdsText}</p>
-        <a href={localePath(locale, 'services')}>{t.rdsCta}<Icon name="arrow" /></a>
-      </div>
-    </div>
-  </section>
-
-  <section class="contact-section shell" id="contact">
-    <span class="eyebrow reveal">{t.contactLabel}</span>
-    <h2 class="reveal">{t.contactTitle}</h2>
-    <p class="reveal">{t.contactText}</p>
-    <a class="contact-email" href="mailto:1caua.rocha@gmail.com"><span>1caua.rocha@gmail.com</span><Icon name="arrow" size={32} /></a>
-  </section>
-</BaseLayout>
+      var modal = document.getElementById('project-modal');
+      var closeBtn = document.getElementById('close-modal');
+      var modalLink = document.getElementById('modal-link');
+      function closeModal() { if (modal) modal.classList.remove('open'); }
+      document.querySelectorAll('.project-card').forEach(function (card) {
+        card.addEventListener('click', function () {
+          var data = projectData[card.getAttribute('data-project')];
+          if (!data || !modal) return;
+          document.getElementById('modal-code').textContent = data.code;
+          document.getElementById('modal-title').textContent = data.title;
+          document.getElementById('modal-stack').textContent = data.stack;
+          document.getElementById('modal-desc').textContent = data.desc;
+          document.getElementById('modal-metrics').innerHTML = data.metrics.map(function (m) {
+            return '<div class="modal-metric-box"><div class="spec-label">' + m.label + '</div><div class="spec-val" style="font-size: 22px;">' + m.val + '</div></div>';
+          }).join('');
+          modal.classList.add('open');
+        });
+      });
+      if (closeBtn) closeBtn.addEventListener('click', closeModal);
+      if (modalLink) modalLink.addEventListener('click', closeModal);
+      if (modal) modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeModal(); });
+    </script>
+    <script is:inline>
+      (function () {
+        var root = document.documentElement;
+        var btn = document.getElementById('toggle-ink');
+        if (btn) {
+          btn.addEventListener('click', function () {
+            var inv = root.getAttribute('data-theme') === 'inverted';
+            if (inv) { root.removeAttribute('data-theme'); btn.textContent = '◐ TINTA INVERTIDA'; }
+            else { root.setAttribute('data-theme', 'inverted'); btn.textContent = '◑ PÁGINA PADRÃO'; }
+          });
+        }
+        var links = document.querySelectorAll('.nav-link');
+        var sections = document.querySelectorAll('.chapter-section');
+        if ('IntersectionObserver' in window && sections.length) {
+          var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) {
+              if (e.isIntersecting) {
+                var id = e.target.getAttribute('id');
+                links.forEach(function (l) { l.classList.toggle('active', l.getAttribute('data-chapter') === id); });
+              }
+            });
+          }, { threshold: 0.35 });
+          sections.forEach(function (s) { io.observe(s); });
+        }
+      })();
+    </script>
+  </body>
+</html>
