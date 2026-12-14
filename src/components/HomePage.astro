@@ -86,6 +86,8 @@ const copy = {
           cat: '[AGÊNCIA & PLATAFORMA WEB • QUADRO 04]',
           tag: 'CAUAROCHA.DEV',
           svgCta: 'SOLUÇÕES SOB MEDIDA ↗',
+          svgCtaFontSize: 21,
+          svgCtaY: 101,
           title: 'RDS DIGITAL SOLUTIONS',
           descStart: 'Agência e plataforma digital (',
           b1: 'cauarocha.dev',
@@ -294,6 +296,8 @@ const copy = {
           cat: '[AGENCY & WEB PLATFORM • PANEL 04]',
           tag: 'CAUAROCHA.DEV',
           svgCta: 'CUSTOM SOLUTIONS ↗',
+          svgCtaFontSize: 24,
+          svgCtaY: 102,
           title: 'RDS DIGITAL SOLUTIONS',
           descStart: 'Digital agency and platform (',
           b1: 'cauarocha.dev',
@@ -730,7 +734,7 @@ const uiScript = {
                     <line x1="22" y1="91" x2="65" y2="91" stroke="var(--paper)" stroke-width="3" />
                     <polygon points="115,65 165,65 165,48 198,75 165,102 165,85 115,85" fill="var(--paper)" />
                     <rect x="220" y="35" width="130" height="80" fill="var(--paper)" />
-                    <text x="236" y="83" fill="var(--ink)" font-family="Barlow Condensed, sans-serif" font-size="38" font-weight="900">-60% TIME</text>
+                    <text x="285" y="85" text-anchor="middle" fill="var(--ink)" font-family="Barlow Condensed, sans-serif" font-size="27" font-weight="900">-60% TIME</text>
                   </svg>
                 </div>
 
@@ -820,7 +824,7 @@ const uiScript = {
                     <text x="34" y="92" fill="var(--ink)" font-family="Barlow Condensed, sans-serif" font-size="28" font-weight="900">HIGH CONVERSION</text>
                     <text x="34" y="114" fill="var(--ink)" font-family="Geist Mono, monospace" font-size="11" font-weight="700">CORE WEB VITALS: 100/100</text>
                     <polygon points="260,58 500,58 500,130 260,130" fill="var(--ink)" />
-                    <text x="380" y="102" text-anchor="middle" fill="var(--paper)" font-family="Barlow Condensed, sans-serif" font-size="32" font-weight="900">{t.projectsSection.cards.rds.svgCta}</text>
+                    <text x="380" y={t.projectsSection.cards.rds.svgCtaY} text-anchor="middle" fill="var(--paper)" font-family="Barlow Condensed, sans-serif" font-size={t.projectsSection.cards.rds.svgCtaFontSize} font-weight="900">{t.projectsSection.cards.rds.svgCta}</text>
                   </svg>
                 </div>
 
